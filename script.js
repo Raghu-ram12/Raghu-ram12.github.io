@@ -1,51 +1,45 @@
 // --- PROJECT DATA ---
 // Add new projects to these arrays to automatically update the portfolio!
 
-const featuredProjects = [
-    {
-        title: "Projectile Motion Simulator",
-        image: "images/projectile.png",
-        tags: ["C", "ncurses", "Physics"],
-        description: "Live 60fps ncurses animation of ballistic trajectories. Physics equations + dynamic terminal scaling. Gnuplot export.",
-        github: "https://github.com/Raghu-ram12/projectile_motion_simulation",
-        demo: "demo_videos/projectile_demo.mp4"
-    },
-    {
-        title: "Snake Game",
-        image: "images/snake_game.png",
-        tags: ["C", "ncurses"],
-        description: "Classic arcade game in terminal. Collision detection, score tracking, smooth 60fps controls.",
-        github: "https://github.com/Raghu-ram12/projects/blob/main/snakegame.c",
-        demo: "demo_videos/snake_game_demo.mp4"
-    }
+const GH = "https://github.com/Raghu-ram12/"; 
+
+const featuredProjects = [ 
+
+    { title: "docScreen.ai", image: "images/logo.png", tags: ["Python", "FastAPI", "OpenCV", "OCR"],
+      description: "Identity document screening MVP with OCR, tampering checks, face verification and risk scoring.",
+      github: GH + "docScreen.ai", demo: "https://doc-screen-ai.vercel.app" },
+    { title: "Neural Network from Scratch", image: "images/logo.png", tags: ["Python", "NumPy", "Deep Learning"],
+      description: "Dense and convolutional layers, backpropagation and several optimizers, written in NumPy.",
+      github: GH + "feed_forward_neural_net", demo: "" },
+    { title: "LeetCode Complexity Insight", image: "images/logo.png", tags: ["JavaScript", "Chrome Extension", "Gemini API"],
+      description: "Explains the time and space complexity of LeetCode submissions in plain English.",
+      github: GH + "leetcode_complexity_insight", demo: "" },
+    { title: "SafeWord Web", image: "images/logo.png", tags: ["React", "TypeScript", "PWA"],
+      description: "Rotating safe-word pairs that help families spot voice-clone scam calls.",
+      github: GH + "safeword", demo: "https://safeword-rho.vercel.app" } 
+      
 ];
 
 const moreProjects = [
-    {
-        title: "Employee Management System",
-        image: "images/employee.png",
-        tags: ["C", "Linked Lists"],
-        description: "Console app with file I/O, data structures, search/sort. Full CRUD operations.",
-        github: "https://github.com/Raghu-ram12/projects/blob/main/employemanagement.c",
-        demo: ""
-    },
-    {
-        title: "Linear Regression from Scratch",
-        image: "images/logo.png",
-        tags: ["Python", "NumPy"],
-        description: "Linear regression implementation from scratch using numpy and pandas.",
-        github: "https://github.com/Raghu-ram12/machine_learning_projects",
-        demo: ""
-    },
-    {
-        title: "Gesture Controlled Volume",
-        image: "images/gesture_volume.png",
-        tags: ["Python", "OpenCV"],
-        description: "Adjusts the volume based on the gap between index and thumb built using open cv and media pipe.",
-        github: "https://github.com/Raghu-ram12/open_cv_projects",
-        demo: "demo_videos/volume_control_demo.mp4"
-    }
-];
+    { title: "Linear Algebra Visualizer", image: "images/logo.png", tags: ["Python", "Tkinter"],
+      description: "Interactive 3D vectors and linear transformations.",
+      github: GH + "Linear_Algebra_Visulizer", demo: "" },
+    { title: "Graph Visualizer", image: "images/logo.png", tags: ["Python", "pygame-ce"],
+      description: "Animated BFS and DFS on graphs you draw.",
+      github: GH + "graphVisualizer", demo: "" },
+    { title: "Weather Data Analytics", image: "images/logo.png", tags: ["Python", "Pandas", "Seaborn"],
+      description: "Group project exploring daily weather in Indian cities, 2000 to 2024.",
+      github: GH + "weather-data-analytics", demo: "" },
+    { title: "ML Algorithms from Scratch", image: "images/logo.png", tags: ["Python", "NumPy"],
+      description: "Linear regression, KNN, decision tree, K-means and SVM.",
+      github: GH + "machine_learning_projects", demo: "" },
+    { title: "Gesture Controlled Volume", image: "images/gesture_volume.png", tags: ["Python", "OpenCV", "MediaPipe"],
+      description: "Adjusts volume using the gap between thumb and index finger.",
+      github: GH + "open_cv_projects", demo: "demo_videos/volume_control_demo.mp4" },
+    { title: "Projectile Motion Simulator", image: "images/projectile.png", tags: ["C", "ncurses"],
+      description: "Earlier work: terminal animation of projectile trajectories.",
+      github: GH + "simulations", demo: "demo_videos/projectile_demo.mp4" }
+]; 
 
 // --- RENDER PROJECTS ---
 function renderProjects() {
