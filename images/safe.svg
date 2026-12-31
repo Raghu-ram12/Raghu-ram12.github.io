@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.2" fill="#4f473a"/></pattern></defs>
+<rect width="640" height="320" fill="url(#grid)"/>
+<rect x="94" y="46" width="154" height="228" rx="10" stroke="#ff9157" fill="#24211b"/>
+<path d="M149 63h44m-44 192h44" stroke="#e8c69c"/>
+<text x="171" y="153" text-anchor="middle" fill="#fff1dc" font-family="Segoe UI,sans-serif" font-size="24">River</text>
+<text x="171" y="186" text-anchor="middle" fill="#e8c69c" font-family="Segoe UI,sans-serif" font-size="24">Maple</text>
+<rect x="392" y="46" width="154" height="228" rx="10" stroke="#ff9157" fill="#24211b"/>
+<path d="M447 63h44m-44 192h44" stroke="#e8c69c"/>
+<text x="469" y="153" text-anchor="middle" fill="#fff1dc" font-family="Segoe UI,sans-serif" font-size="24">River</text>
+<text x="469" y="186" text-anchor="middle" fill="#e8c69c" font-family="Segoe UI,sans-serif" font-size="24">Maple</text>
+<circle cx="320" cy="160" r="32" stroke="#e8c69c" fill="#24211b"/>
+<path d="M304 160l12 12 21-25" stroke="#ff9157"/>
+</svg>

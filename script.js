@@ -1,195 +1,129 @@
-// --- PROJECT DATA ---
+ // --- PROJECT DATA ---
 // Add new projects to these arrays to automatically update the portfolio!
 
-const GH = "https://github.com/Raghu-ram12/"; 
+const GH = "https://github.com/Raghu-ram12/";
 
-const featuredProjects = [ 
+const featuredProjects = [
 
-    { title: "docScreen.ai", image: "images/logo.png", tags: ["Python", "FastAPI", "OpenCV", "OCR"],
-      description: "Identity document screening MVP with OCR, tampering checks, face verification and risk scoring.",
+    { title: "docScreen.ai", image: "images/screen.svg",
+      alt: "An ID passes through text, tampering and face checks to produce a risk score.",
+      tags: ["Python", "FastAPI", "OpenCV", "OCR"],
+      description: "To help reviewers flag suspicious IDs, I built a FastAPI screening MVP. It combines OCR, tampering checks and face verification into a risk score.",
       github: GH + "docScreen.ai", demo: "https://doc-screen-ai.vercel.app" },
-    { title: "Neural Network from Scratch", image: "images/logo.png", tags: ["Python", "NumPy", "Deep Learning"],
-      description: "Dense and convolutional layers, backpropagation and several optimizers, written in NumPy.",
+    { title: "Neural Network from Scratch", image: "images/network.svg",
+      alt: "Signals move through two hidden layers toward the output.",
+      tags: ["Python", "NumPy", "Deep Learning"],
+      description: "To see how a network learns, I built dense and convolutional layers in NumPy. I can trace backpropagation and compare how several optimizers update the weights.",
       github: GH + "feed_forward_neural_net", demo: "" },
-    { title: "LeetCode Complexity Insight", image: "images/logo.png", tags: ["JavaScript", "Chrome Extension", "Gemini API"],
-      description: "Explains the time and space complexity of LeetCode submissions in plain English.",
+    { title: "LeetCode Complexity Insight", image: "images/complexity.svg",
+      alt: "A code sample connects to constant, linear and quadratic growth curves.",
+      tags: ["JavaScript", "Chrome Extension", "Gemini API"],
+      description: "I built a Chrome extension to explain the cost of a LeetCode submission. It uses Gemini to describe time and space complexity in plain English.",
       github: GH + "leetcode_complexity_insight", demo: "" },
-    { title: "SafeWord Web", image: "images/logo.png", tags: ["React", "TypeScript", "PWA"],
-      description: "Rotating safe-word pairs that help families spot voice-clone scam calls.",
-      github: GH + "safeword", demo: "https://safeword-rho.vercel.app" } 
-      
+    { title: "SafeWord Web", image: "images/safe.svg",
+      alt: "Two phones show matching verification words.",
+      tags: ["React", "TypeScript", "PWA"],
+      description: "I built a web app to help families check suspicious calls. Rotating safe-word pairs let callers verify one another even when a scammer clones a familiar voice.",
+      github: GH + "safeword", demo: "https://safeword-rho.vercel.app" }
+
 ];
 
 const moreProjects = [
-    { title: "Linear Algebra Visualizer", image: "images/logo.png", tags: ["Python", "Tkinter"],
-      description: "Interactive 3D vectors and linear transformations.",
+    { title: "Linear Algebra Visualizer", image: "images/vectors.svg",
+      alt: "A square transforms into a skewed parallelogram on a coordinate grid.",
+      tags: ["Python", "Tkinter"],
+      description: "To make linear transformations easier to see, I built a Tkinter tool that lets users manipulate 3D vectors and inspect how they change.",
       github: GH + "Linear_Algebra_Visulizer", demo: "" },
-    { title: "Graph Visualizer", image: "images/logo.png", tags: ["Python", "pygame-ce"],
-      description: "Animated BFS and DFS on graphs you draw.",
+    { title: "Graph Visualizer", image: "images/graph.svg",
+      alt: "A traversal branches from the starting vertex to its neighbors.",
+      tags: ["Python", "pygame-ce"],
+      description: "I built a graph editor to compare search strategies. Draw a graph and watch BFS and DFS visit its vertices in different orders.",
       github: GH + "graphVisualizer", demo: "" },
-    { title: "Weather Data Analytics", image: "images/logo.png", tags: ["Python", "Pandas", "Seaborn"],
-      description: "Group project exploring daily weather in Indian cities, 2000 to 2024.",
+    { title: "Weather Data Analytics", image: "images/weather.svg",
+      alt: "Illustrative weather trends for two cities over time.",
+      tags: ["Python", "Pandas", "Seaborn"],
+      description: "My team and I explored how daily weather varied across Indian cities from 2000 to 2024. We used Pandas and Seaborn to compare patterns across cities.",
       github: GH + "weather-data-analytics", demo: "" },
-    { title: "ML Algorithms from Scratch", image: "images/logo.png", tags: ["Python", "NumPy"],
-      description: "Linear regression, KNN, decision tree, K-means and SVM.",
+    { title: "ML Algorithms from Scratch", image: "images/models.svg",
+      alt: "A decision boundary separates two groups of sample points.",
+      tags: ["Python", "NumPy"],
+      description: "To understand the math behind predictions and clustering, I implemented linear regression, KNN, a decision tree, K-means and SVM in Python and NumPy.",
       github: GH + "machine_learning_projects", demo: "" },
-    { title: "Gesture Controlled Volume", image: "images/gesture_volume.png", tags: ["Python", "OpenCV", "MediaPipe"],
-      description: "Adjusts volume using the gap between thumb and index finger.",
+    { title: "Gesture Controlled Volume", image: "images/gesture_volume.png",
+      alt: "Hand landmarks and a line measuring finger separation.",
+      tags: ["Python", "OpenCV", "MediaPipe"],
+      description: "I used OpenCV and MediaPipe to control audio without a keyboard. Moving the thumb and index finger apart or together adjusts the volume.",
       github: GH + "open_cv_projects", demo: "demo_videos/volume_control_demo.mp4" },
-    { title: "Projectile Motion Simulator", image: "images/projectile.png", tags: ["C", "ncurses"],
-      description: "Earlier work: terminal animation of projectile trajectories.",
+    { title: "Projectile Motion Simulator", image: "images/projectile.png",
+      alt: "Terminal plot of a projectile’s curved flight path.",
+      tags: ["C", "ncurses"],
+      description: "I built a C and ncurses simulator to show how launch conditions affect flight. Enter a speed and angle to watch the projectile trace its path in the terminal.",
       github: GH + "simulations", demo: "demo_videos/projectile_demo.mp4" }
-]; 
+];
 
-// --- RENDER PROJECTS ---
-function renderProjects() {
-    const featuredContainer = document.getElementById('featured-projects-container');
-    const moreContainer = document.getElementById('more-projects-container');
-
-    if (featuredContainer) {
-        let featuredHTML = '';
-        featuredProjects.forEach((proj, index) => {
-            const isReverse = index % 2 !== 0 ? 'reverse' : '';
-            const tagsHTML = proj.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
-            const demoLink = proj.demo ? `<a href="${proj.demo}"><i class="fas fa-video"></i> Demo</a>` : '';
-            
-            featuredHTML += `
-                <div class="featured-project-alt ${isReverse}">
-                    <div class="project-image">
-                        <img src="${proj.image}" alt="${proj.title}" loading="lazy">
-                    </div>
-                    <div class="project-info glass-card">
-                        <h3>${proj.title}</h3>
-                        <div class="project-tags">
-                            ${tagsHTML}
-                        </div>
-                        <p>${proj.description}</p>
-                        <div class="project-links">
-                            <a href="${proj.github}" target="_blank"><i class="fab fa-github"></i> Code</a>
-                            ${demoLink}
-                        </div>
-                    </div>
-                </div>
-            `;
-        });
-        featuredContainer.innerHTML = featuredHTML;
+function projectCard(project) {
+    const { title, image, alt, description, tags, github, demo } = project;
+    const demoLabel = demo.endsWith(".mp4") ? "Video demo" : "Live demo";
+    function link(url, label) {
+        return `<a href="${url}" aria-label="${label} for ${title}" target="_blank" rel="noopener">
+            ${label} <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>`;
     }
-
-    if (moreContainer) {
-        let moreHTML = '';
-        moreProjects.forEach(proj => {
-            const tagsHTML = proj.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
-            const demoLink = proj.demo ? `<a href="${proj.demo}"><i class="fas fa-video"></i> Demo</a>` : '';
-            
-            moreHTML += `
-                <div class="project-card glass-card">
-                    <img src="${proj.image}" alt="${proj.title}" loading="lazy">
-                    <div class="card-content">
-                        <h3>${proj.title}</h3>
-                        <div class="project-tags">${tagsHTML}</div>
-                        <p>${proj.description}</p>
-                        <div class="project-links">
-                            <a href="${proj.github}" target="_blank"><i class="fab fa-github"></i> Code</a>
-                            ${demoLink}
-                        </div>
-                    </div>
-                </div>
-            `;
-        });
-        moreContainer.innerHTML = moreHTML;
-    }
+    return `<article class="project-card glass-card">
+        <img src="${image}" alt="${alt}" loading="lazy" decoding="async">
+        <div class="card-content">
+            <h3>${title}</h3>
+            <div class="project-tags">${tags.map(tag => `<span class="tag">${tag}</span>`).join("")}</div>
+            <p>${description}</p>
+            <div class="project-links">
+                ${link(github, "GitHub code")}
+                ${demo ? link(demo, demoLabel) : ""}
+            </div>
+        </div>
+    </article>`;
 }
 
-// Call render before setting up observers
-renderProjects();
+document.querySelector("#featured-projects-container").innerHTML = featuredProjects.map(projectCard).join("");
+document.querySelector("#more-projects-container").innerHTML = moreProjects.map(projectCard).join("");
 
-// --- EXISTING SCROLL AND ANIMATION LOGIC ---
-
-// Smooth scrolling for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const targetId = this.getAttribute('href');
-        const targetElement = document.querySelector(targetId);
-        if (targetElement) {
-            targetElement.scrollIntoView({ behavior: 'smooth' });
-            // Close mobile menu if open
-            const navLinks = document.querySelector('.nav-links');
-            if (navLinks.style.display === 'flex' || navLinks.classList.contains('active')) {
-                navLinks.style.display = 'none';
-                navLinks.classList.remove('active');
-            }
-        }
-    });
+const menu = document.querySelector("#menu-toggle");
+const nav = document.querySelector("nav");
+const links = [...nav.querySelectorAll("li a")];
+const sections = links.map(link => document.querySelector(link.hash));
+menu.hidden = false;
+const closeMenu = () => menu.setAttribute("aria-expanded", "false");
+menu.addEventListener("click", () => {
+    menu.setAttribute("aria-expanded", menu.getAttribute("aria-expanded") !== "true");
 });
-
-// Mobile menu toggle with smooth animation
-const menuToggle = document.getElementById('menu-toggle');
-const navLinks = document.querySelector('.nav-links');
-
-menuToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    navLinks.style.display = navLinks.classList.contains('active') ? 'flex' : 'none';
-    menuToggle.classList.toggle('active');
+document.addEventListener("click", event => {
+    if (!menu.contains(event.target)) closeMenu();
 });
-
-// Intersection Observer for scroll animations
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver(function(entries) {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
-    });
-}, observerOptions);
-
-// Observe all project cards and skill categories for animation
-document.querySelectorAll('.project-card, .skill-category, .about-text, .featured-project-alt, .timeline-item').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(20px)';
-    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(el);
+document.addEventListener("focusin", event => {
+    if (!nav.contains(event.target)) closeMenu();
 });
-
-// Navbar scroll effect
-let lastScrollTop = 0;
-const navbar = document.getElementById('navbar');
-
-window.addEventListener('scroll', () => {
-    let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    
-    if (scrollTop > lastScrollTop) {
-        // Scrolling down
-        navbar.style.boxShadow = '0 8px 32px rgba(0,0,0,0.3)';
-    } else {
-        // Scrolling up
-        navbar.style.boxShadow = '0 8px 32px rgba(0,0,0,0.3)';
+nav.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+        closeMenu();
+        menu.focus();
     }
-    lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
 });
 
-// Add active state to nav links based on scroll position
-window.addEventListener('scroll', () => {
-    let current = '';
-    const sections = document.querySelectorAll('section');
-    
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (pageYOffset >= sectionTop - 200) {
-            current = section.getAttribute('id');
-        }
+let currentLink;
+function updateNavigation() {
+    const threshold = nav.offsetHeight + 8;
+    let index = 0;
+    sections.forEach((section, i) => {
+        if (section.getBoundingClientRect().top <= threshold) index = i;
     });
-
-    document.querySelectorAll('.nav-links a').forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href').slice(1) === current) {
-            link.classList.add('active');
-        }
-    });
-});
+    // Short final sections may share the same bottom scroll position.
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+        const target = links.findIndex(link => link.hash === location.hash);
+        index = target >= 0 && sections[target].getBoundingClientRect().top >= threshold - 10
+            ? target : links.length - 1;
+    }
+    if (currentLink === links[index]) return;
+    currentLink?.removeAttribute("aria-current");
+    currentLink = links[index];
+    currentLink.setAttribute("aria-current", "location");
+}
+["scroll", "resize", "hashchange", "load"].forEach(type => window.addEventListener(type, updateNavigation));
+updateNavigation();

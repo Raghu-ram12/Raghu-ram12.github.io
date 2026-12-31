@@ -3,27 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      Raghuram pentela - CS Student & Developer | Aditya University, surampalem
-    </title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <title>Raghu Ram Pentela | Python Web Developer &amp; AI Engineering Student at Aditya University, Surampalem</title>
+    <noscript>
+      <style>
+        #navbar { position: static }
+        #navbar .nav-container { height: auto; flex-wrap: wrap }
+        #navbar .nav-links { position: static; max-height: none }
+      </style>
+    </noscript>
+    <link rel="icon" href="favicon.svg" />
     <link rel="stylesheet" href="style.css" />
-    <link
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
-      rel="stylesheet"
-    />
   </head>
   <body>
     <!-- Navigation -->
-    <nav id="navbar">
+    <a class="skip" href="#home">Skip to content</a>
+    <nav id="navbar" aria-label="Main">
       <div class="nav-container">
-        <h2>Raghuram pentela</h2>
-        <ul class="nav-links">
+        <a class="brand" href="#home"><img src="favicon.svg" width="36" height="36" alt="">Raghu Ram Pentela</a>
+        <button id="menu-toggle" aria-expanded="false" aria-controls="links" aria-label="Navigation menu" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <ul id="links" class="nav-links">
           <li><a href="#home">Home</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#journey">Journey</a></li>
@@ -31,173 +31,188 @@
           <li><a href="#skills">Skills</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
-        <i class="fas fa-bars" id="menu-toggle"></i>
       </div>
     </nav>
 
-    <!-- Hero Section (Typography Focused) -->
-    <section id="home">
-      <div class="hero-content">
-        <h1 class="neon-text">Raghu Ram Pentela</h1>
-        <p class="hero-subtitle">
-          Python Web Developer & AI Engineering Student
-        </p>
-        <p class="hero-desc">
-          I build APIs and AI-powered tools, and I implement ML algorithms from
-          scratch to understand them.
-        </p>
-        <div class="hero-actions">
-          <a href="#projects" class="cta-btn">View My Projects</a>
-          <a href="#contact" class="cta-btn secondary">Let's Connect</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- About & Profile -->
-    <section id="about">
-      <h2>Who I Am</h2>
-      <div class="about-layout">
-        <div class="profile-pic-container">
-          <img src="images/profile.jpg" alt="Raghuram" class="profile-pic" />
-        </div>
-        <div class="about-text glass-card">
-          <h3>B.Tech Student at Aditya University 🚀</h3>
-          <p>
-            I'm a second-year student focused on Python web development and AI
-            engineering. I've built a document screening API with FastAPI and a
-            neural network framework in NumPy.
+    <main>
+      <section tabindex="-1" id="home">
+        <div class="hero-content">
+          <p class="availability">Open to AI/ML internships</p>
+          <h1>Raghu Ram <span>Pentela</span></h1>
+          <p class="hero-subtitle">
+            Python Web Developer & AI Engineering Student
           </p>
-          <p>
-            I started with C, and now I'm learning deep learning, NLP and LLM
-            applications. I'm looking for an AI/ML internship.
+          <p class="hero-desc">
+            I build APIs and AI-powered tools, and I implement ML algorithms from
+            scratch to understand them.
           </p>
-
-          <div class="stats-grid">
-            <div class="stat-item">Python & FastAPI</div>
-            <div class="stat-item">LeetCode 1535</div>
-            <div class="stat-item">MS Certified</div>
+          <div class="hero-actions">
+            <a href="#projects" class="cta-btn">View My Projects <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            <a href="#contact" class="cta-btn secondary"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg> Let's Connect</a>
+            <a href="raghu-ram-pentela-resume.pdf" class="resume-link" target="_blank" rel="noopener" aria-label="View résumé (PDF, opens in a new tab)">
+              Résumé <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg>
+            </a>
           </div>
         </div>
-      </div>
-    </section>
+        <div class="scene">
+          <canvas width="600" height="600" aria-hidden="true"></canvas>
+          <button id="motion" hidden aria-label="Pause animations" title="Pause animations">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12"/></svg>
+          </button>
+        </div>
+      </section>
 
-    <!-- Journey / Timeline -->
-    <section id="journey">
-      <h2>My Journey</h2>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content glass-card">
-            <h3>The Beginning</h3>
-            <span class="date">Early Days</span>
+      <!-- About & Profile -->
+      <section tabindex="-1" id="about">
+        <h2>Who I Am</h2>
+        <div class="about-layout">
+          <div class="profile-pic-container">
+            <img src="images/profile.jpg" alt="Raghu Ram Pentela" loading="lazy" class="profile-pic" width="1200" height="1500" />
+          </div>
+          <div class="about-text glass-card">
+            <h3>B.Tech Student at Aditya University</h3>
             <p>
-              Started my programming journey with C. Dove deep into pointers,
-              memory management, and data structures.
+              I focus on Python web development and AI
+              engineering. I've built a document screening API with FastAPI and a
+              neural network framework in NumPy.
             </p>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content glass-card">
-            <h3>Terminal Mastery</h3>
-            <span class="date">Building with ncurses</span>
             <p>
-              Created interactive terminal applications including a classic
-              Snake Game and a 60fps Projectile Motion Simulator.
+              I started with C. Now I'm studying deep learning, NLP and LLM
+              applications. I'm looking for an AI/ML internship.
             </p>
+
+            <div class="stats-grid">
+              <div class="stat-item">Python & FastAPI</div>
+              <div class="stat-item">LeetCode 1535</div>
+              <div class="stat-item">MS Certified</div>
+            </div>
           </div>
         </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content glass-card">
-            <h3>Expanding Horizons</h3>
-            <span class="date">Present</span>
-            <p>
-              Achieved Microsoft Power Platform Certification, actively
-              competing on CodeChef, and exploring Machine Learning with Python.
-            </p>
+      </section>
+
+      <!-- Journey / Timeline -->
+      <section tabindex="-1" id="journey">
+        <h2>My Journey</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass-card">
+              <h3>Learning C</h3>
+              <span class="date">Early Days</span>
+              <p>
+                Started my programming journey with C. Dove deep into pointers,
+                memory management, and data structures.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass-card">
+              <h3>Terminal games and simulations</h3>
+              <span class="date">Building with ncurses</span>
+              <p>
+                Created interactive terminal applications including a classic
+                Snake Game and a 60fps Projectile Motion Simulator.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass-card">
+              <h3>From algorithms to APIs</h3>
+              <span class="date">Python &amp; machine learning</span>
+              <p>
+                I earned my Microsoft Power Platform certification, competed on CodeChef
+                and built machine learning models in Python. I now use FastAPI to build AI tools.
+              </p>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+        <figure class="trajectory" hidden>
+          <canvas width="640" height="500" aria-hidden="true"></canvas>
+          <figcaption>Projectile motion · C / ncurses</figcaption>
+        </figure>
+      </section>
 
-    <!-- Projects -->
-    <section id="projects">
-      <h2>Featured Work</h2>
+      <!-- Projects -->
+      <section tabindex="-1" id="projects">
+        <h2>Featured Work</h2>
 
-      <!-- Featured Projects will be injected here -->
-      <div id="featured-projects-container"></div>
+        <!-- Featured Projects will be injected here -->
+        <div id="featured-projects-container" class="projects-grid"></div>
 
-      <!-- Grid for remaining projects -->
-      <h3 class="sub-heading">More Projects</h3>
-      <div id="more-projects-container" class="projects-grid"></div>
-    </section>
+        <!-- Grid for remaining projects -->
+        <h2 class="sub-heading">More Projects</h2>
+        <div id="more-projects-container" class="projects-grid"></div>
+      </section>
 
-    <!-- Skills -->
-    <section id="skills">
-      <h2>Technical Arsenal</h2>
-      <div class="skills-layout">
-        <div class="skill-category glass-card">
-          <h3><i class="fas fa-server"></i> Web & APIs</h3>
-          <div class="badges">
-            <span class="badge">Python</span><span class="badge">FastAPI</span
-            ><span class="badge">Pydantic</span><span class="badge">SQLite</span
-            ><span class="badge">JavaScript</span
-            ><span class="badge">HTML & CSS</span>
+      <!-- Skills -->
+      <section tabindex="-1" id="skills">
+        <h2>Technical Skills</h2>
+        <div class="skills-layout">
+          <div class="skill-category glass-card">
+            <h3>Web & APIs</h3>
+            <div class="badges">
+              <span class="badge">Python</span><span class="badge">FastAPI</span
+              ><span class="badge">Pydantic</span><span class="badge">SQLite</span
+              ><span class="badge">JavaScript</span
+              ><span class="badge">HTML & CSS</span>
+            </div>
+          </div>
+          <div class="skill-category glass-card">
+            <h3>AI & Data</h3>
+            <div class="badges">
+              <span class="badge">NumPy</span><span class="badge">Pandas</span
+              ><span class="badge">scikit-learn</span
+              ><span class="badge">Keras</span><span class="badge">OpenCV</span
+              ><span class="badge">Gemini API</span>
+            </div>
+          </div>
+          <div class="skill-category glass-card">
+            <h3>Core & Tools</h3>
+            <div class="badges">
+              <span class="badge">C</span><span class="badge">C++</span
+              ><span class="badge">DSA</span><span class="badge">Git</span
+              ><span class="badge">uv</span
+              ><span class="badge">Power Platform</span>
+            </div>
           </div>
         </div>
-        <div class="skill-category glass-card">
-          <h3><i class="fas fa-brain"></i> AI & Data</h3>
-          <div class="badges">
-            <span class="badge">NumPy</span><span class="badge">Pandas</span
-            ><span class="badge">scikit-learn</span
-            ><span class="badge">Keras</span><span class="badge">OpenCV</span
-            ><span class="badge">Gemini API</span>
+      </section>
+
+      <!-- Contact -->
+      <section tabindex="-1" id="contact" class="contact-footer">
+        <h2>Let's Connect</h2>
+        <div class="contact-content glass-card">
+          <p>
+            I'm looking for an AI/ML internship and welcome collaborations on Python APIs and AI tools.
+          </p>
+          <div class="contact-links">
+            <a href="raghu-ram-pentela-resume.pdf" download>Download résumé (PDF)</a>
+            <a
+              href="https://www.linkedin.com/in/raghuram-pentela-6b2192385/"
+              target="_blank" rel="noopener"
+              >LinkedIn</a
+            >
+            <a href="https://github.com/Raghu-ram12" target="_blank" rel="noopener"
+              >GitHub</a
+            >
+            <a href="mailto:raghurampenteala@gmail.com"
+              >Email</a
+            >
           </div>
         </div>
-        <div class="skill-category glass-card">
-          <h3><i class="fas fa-code"></i> Core & Tools</h3>
-          <div class="badges">
-            <span class="badge">C</span><span class="badge">C++</span
-            ><span class="badge">DSA</span><span class="badge">Git</span
-            ><span class="badge">uv</span
-            ><span class="badge">Power Platform</span>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Contact -->
-    <section id="contact" class="contact-footer">
-      <h2>Let's Build Something</h2>
-      <div class="contact-content glass-card">
-        <p>
-          Excited about system programming roles, internships, or
-          collaborations!
-        </p>
-        <div class="contact-links">
-          <a
-            href="https://www.linkedin.com/in/raghuram-pentela-6b2192385/"
-            target="_blank"
-            ><i class="fab fa-linkedin"></i> LinkedIn</a
-          >
-          <a href="https://github.com/Raghu-ram12" target="_blank"
-            ><i class="fab fa-github"></i> GitHub</a
-          >
-          <a href="mailto:raghurampenteala@gmail.com"
-            ><i class="fas fa-envelope"></i> Email</a
-          >
-        </div>
-      </div>
-    </section>
-
+    </main>
     <footer>
       <p>
         &copy; 2026 Raghu Ram Pentela | Peddapuram, Andhra Pradesh | Made with
-        <i class="fas fa-heart" style="color: var(--accent-pink)"></i>
+        <span aria-label="love" role="img">♥</span>
       </p>
     </footer>
 
     <script src="script.js"></script>
+    <script src="network.js" defer fetchpriority="low"></script>
   </body>
 </html>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.2" fill="#4f473a"/></pattern></defs>
+<rect width="640" height="320" fill="url(#grid)"/>
+<path d="M320 57 180 152 85 247M180 152l85 95M320 57l140 95 95 95M460 152l-85 95" stroke="#e8c69c"/>
+<circle cx="320" cy="57" r="28" stroke="#ff9157" fill="#24211b"/>
+<text x="320" y="65" text-anchor="middle" fill="#fff1dc" font-family="Segoe UI,sans-serif" font-size="24">1</text>
+<circle cx="180" cy="152" r="28" stroke="#ff9157" fill="#24211b"/>
+<text x="180" y="160" text-anchor="middle" fill="#fff1dc" font-family="Segoe UI,sans-serif" font-size="24">2</text>
+<circle cx="460" cy="152" r="28" stroke="#ff9157" fill="#24211b"/>
+<text x="460" y="160" text-anchor="middle" fill="#fff1dc" font-family="Segoe UI,sans-serif" font-size="24">3</text>
+<circle cx="85" cy="247" r="28" stroke="#e8c69c" fill="#24211b"/>
+<text x="85" y="255" text-anchor="middle" fill="#fff1dc" font-family="Segoe UI,sans-serif" font-size="24">4</text>
+<circle cx="265" cy="247" r="28" stroke="#e8c69c" fill="#24211b"/>
+<text x="265" y="255" text-anchor="middle" fill="#fff1dc" font-family="Segoe UI,sans-serif" font-size="24">5</text>
+<circle cx="375" cy="247" r="28" stroke="#e8c69c" fill="#24211b"/>
+<text x="375" y="255" text-anchor="middle" fill="#fff1dc" font-family="Segoe UI,sans-serif" font-size="24">6</text>
+<circle cx="555" cy="247" r="28" stroke="#e8c69c" fill="#24211b"/>
+<text x="555" y="255" text-anchor="middle" fill="#fff1dc" font-family="Segoe UI,sans-serif" font-size="24">7</text>
+</svg>

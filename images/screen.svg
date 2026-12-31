@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.2" fill="#4f473a"/></pattern></defs>
+<rect width="640" height="320" fill="url(#grid)"/>
+<rect x="44" y="112" width="146" height="96" rx="10" stroke="#ff9157" fill="#24211b"/>
+<circle cx="83" cy="149" r="14" stroke="#ff9157" fill="#24211b"/>
+<path d="M60 187q23-39 46 0M116 146h52m-52 23h36M190 160h48m164 0h60" stroke="#ff9157"/>
+<rect x="238" y="49" width="164" height="54" rx="10" stroke="#e8c69c" fill="#24211b"/>
+<text x="320" y="84" text-anchor="middle" fill="#fff1dc" font-family="Segoe UI,sans-serif" font-size="24">OCR</text>
+<rect x="238" y="133" width="164" height="54" rx="10" stroke="#e8c69c" fill="#24211b"/>
+<text x="320" y="168" text-anchor="middle" fill="#fff1dc" font-family="Segoe UI,sans-serif" font-size="24">Tampering</text>
+<rect x="238" y="217" width="164" height="54" rx="10" stroke="#e8c69c" fill="#24211b"/>
+<text x="320" y="252" text-anchor="middle" fill="#fff1dc" font-family="Segoe UI,sans-serif" font-size="24">Face</text>
+<circle cx="524" cy="160" r="62" stroke="#ff9157" fill="#24211b"/>
+<text x="524" y="154" text-anchor="middle" fill="#fff1dc" font-family="Segoe UI,sans-serif" font-size="24">Risk</text>
+<text x="524" y="182" text-anchor="middle" fill="#fff1dc" font-family="Segoe UI,sans-serif" font-size="24">score</text>
+</svg>
