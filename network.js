@@ -105,71 +105,96 @@
         }
         orbit(true);
     }
-    // Illustrate the terminal simulator on a perspective grid. Each launch
-    // has constant horizontal velocity and constant downward acceleration.
-    function drawTrajectory(c, time, pan, tilt) {
-        c.clearRect(0, 0, 640, 500);
-        const yaw = .35 + pan + .17 * Math.sin(time * .4);
-        const pitch = .42 + tilt;
-        function project(x, height, z) {
-            const depth = z * Math.cos(yaw) - x * Math.sin(yaw);
-            const scale = 1100 / (1100 - depth * Math.cos(pitch) - height * Math.sin(pitch));
-            return [320 + scale * (x * Math.cos(yaw) + z * Math.sin(yaw)),
-                340 - scale * (height * Math.cos(pitch) - depth * Math.sin(pitch))];
+    // Fit a quadratic surface to a fixed set of noisy observations. Compute
+    // the training steps once, then interpolate between them for playback.
+    const samples = Array.from({ length: 42 }, (_, i) => {
+        const x = ((i % 7) + .1 + random() * .8) / 3.5 - 1;
+        const z = (Math.floor(i / 7) + .1 + random() * .8) / 3 - 1;
+        const y = x * x - .85 * z * z + .24 * x + .18 * z + (random() - .5) * .18;
+        return { x, z, y };
+    });
+    function predict(w, x, z) {
+        return w[0] + w[1] * x + w[2] * z + w[3] * x * x + w[4] * z * z;
+    }
+    function loss(w) {
+        return samples.reduce((sum, p) => sum + (predict(w, p.x, p.z) - p.y) ** 2, 0) / samples.length;
+    }
+    const training = [[0, -.45, .35, 0, 0]];
+    for (let step = 0; step < 48; step++) {
+        const w = training[step];
+        const next = w.slice();
+        for (const { x, z, y } of samples) {
+            const error = predict(w, x, z) - y;
+            [1, x, z, x * x, z * z].forEach((feature, j) => {
+                next[j] -= .32 * 2 * error * feature / samples.length;
+            });
         }
-        function line(a, b, ink, width = 1.5) {
-            c.strokeStyle = ink;
-            c.lineWidth = width;
+        training.push(next);
+    }
+
+    function drawRegression(c, time, pan, tilt) {
+        c.clearRect(0, 0, 640, 500);
+        const cycle = time % 12;
+        const end = training.length - 1;
+        const step = Math.min(end, 2 * cycle + .38 * cycle * cycle);
+        const i = Math.floor(step);
+        const w = training[i].map((v, j) =>
+            v + (training[Math.min(i + 1, end)][j] - v) * (step - i));
+        const yaw = .56 + pan + .19 * Math.sin(time * .5);
+        const pitch = .44 + tilt;
+        function project(x, y, z) {
+            const depth = z * Math.cos(yaw) - x * Math.sin(yaw);
+            return [320 + 198 * (x * Math.cos(yaw) + z * Math.sin(yaw)),
+                231 + 198 * depth * Math.sin(pitch) - 125 * y * Math.cos(pitch)];
+        }
+        function stroke(points, color, width) {
             c.beginPath();
-            c.moveTo(...a);
-            c.lineTo(...b);
+            for (const point of points) c.lineTo(...point);
+            c.strokeStyle = color;
+            c.lineWidth = width;
             c.stroke();
         }
-        function dot(point, radius, ink) {
-            c.fillStyle = ink;
+
+        // Draw the fitted surface and the vertical distance to each observation.
+        const mesh = Array.from({ length: 21 }, (_, row) =>
+            Array.from({ length: 21 }, (_, column) => {
+                const x = column / 10 - 1, z = row / 10 - 1;
+                return project(x, predict(w, x, z), z);
+            }));
+        c.globalAlpha = Math.min(1, (12 - cycle) * 2, cycle * 2 + .15);
+        for (let j = 0; j < mesh.length; j++) {
+            const edge = j === 0 || j === mesh.length - 1;
+            const ink = edge ? "#ffae7c" : "#ff9157a8";
+            stroke(mesh[j], ink, edge ? 2.6 : 1.5);
+            stroke(mesh.map(row => row[j]), ink, edge ? 2.6 : 1.5);
+        }
+        for (const { x, y, z } of samples) {
+            stroke([project(x, y, z), project(x, predict(w, x, z), z)], "#f1d3ae99", 1.6);
+        }
+        c.globalAlpha = 1;
+        for (const { x, y, z } of samples) {
             c.beginPath();
-            c.arc(...point, radius, 0, tau);
+            c.arc(...project(x, y, z), 5.6, 0, tau);
+            c.fillStyle = "#fff1dc";
             c.fill();
+            c.strokeStyle = "#241c16";
+            c.lineWidth = 1.7;
+            c.stroke();
         }
-        for (let x = -240; x <= 240; x += 40) {
-            line(project(x, 0, -120), project(x, 0, 120), "#51483c");
-        }
-        for (let z = -120; z <= 120; z += 40) {
-            line(project(-240, 0, z), project(240, 0, z), z ? "#51483c" : "#bda588");
-        }
-        const phase = time / 4.5 + .38;
-        const progress = Math.min(1, (phase % 1) * 1.12);
-        [140, 240, 195].forEach((peak, i) => {
-            const active = Math.floor(phase) % 3 === i;
-            const z = (i - 1) * 80;
-            const arc = t => project(440 * t - 220, 4 * peak * t * (1 - t), z);
-            for (let step = 0; step <= 64; step++) {
-                const t = step / 64;
-                if (active && t < progress) {
-                    line(arc(t), arc(Math.min(progress, t + 1 / 64)), "#ff9157", 4);
-                } else if (step % 2 === 0) {
-                    dot(arc(t), 2, active ? "#ffbf96" : "#9c8e78");
-                }
-            }
-            dot(arc(0), 6, "#fff1dc");
-            dot(arc(1), 6, "#fff1dc");
-            if (!active) return;
-            const ball = arc(progress);
-            const shadow = project(440 * progress - 220, 0, z);
-            c.setLineDash([5, 7]);
-            line(ball, shadow, "#d7b48d");
-            c.setLineDash([]);
-            dot(shadow, 6, "#ff9157");
-            dot(ball, 13, "#ff9157");
-            dot([ball[0] - 4, ball[1] - 4], 5, "#fff1dc");
-        });
+        c.font = c.canvas.clientWidth < 420 ? "32px Consolas, monospace" : "24px Consolas, monospace";
+        c.fillStyle = "#cfc6b7";
+        c.fillText("STEP " + String(i).padStart(2, "0"), 20, 472);
+        c.fillStyle = "#ffac7b";
+        c.fillText("MSE " + loss(w).toFixed(3), 440, 472);
+        stroke([[180, 465], [416, 465]], "#584a3a", 4);
+        stroke([[180, 465], [180 + 236 * step / end, 465]], "#ff9157", 4);
     }
 
     // A single capped frame loop services only illustrations inside the viewport.
     const toggle = document.querySelector("#motion");
     let paused = false, slow = false, frame = 0, last = 0, misses = 0;
     const scenes = new Map();
-    for (const el of [canvas, document.querySelector(".trajectory canvas")]) {
+    for (const el of [canvas, document.querySelector(".regression canvas")]) {
         const context = el?.getContext("2d");
         if (!context) continue;
         el.parentElement.hidden = false;
@@ -186,7 +211,7 @@
     function paint(scene) {
         const { el, context, time, x, y } = scene;
         if (el === canvas) drawHero(time, x, y);
-        else drawTrajectory(context, time, x, y);
+        else drawRegression(context, time, x, y);
     }
 
     function animate(now) {
@@ -225,7 +250,8 @@
             el.height = el === canvas ? width : Math.round(width * 500 / 640);
             const scale = width / (el === canvas ? 600 : 640);
             context.setTransform(scale, 0, 0, scale, 0, 0);
-            paint(scene);
+            if (still && el !== canvas) drawRegression(context, 10, 0, 0);
+            else paint(scene);
         }
         if (visible && !paused && !still) frame = requestAnimationFrame(animate);
     }

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.2" fill="#4f473a"/></pattern></defs>
+<rect width="640" height="320" fill="url(#grid)"/>
+<g transform="translate(200 150)">
+<path d="M-40 74v-14l-38-68q-4-22 14-14l24 30v-74a10 10 0 0 1 20 0v47-67a10 10 0 0 1 20 0v67-56a10 10 0 0 1 20 0v60-38a10 10 0 0 1 20 0v67q0 16-13 42v18Z" stroke="#ff9157"/>
+</g>
+<text x="185" y="278" fill="#fff1dc" font-family="Segoe UI,sans-serif" font-size="24" text-anchor="middle">Open palm</text>
+<g transform="translate(445 150)">
+<path d="M-50 74v-15l-21-54q-3-21 18-22h50a13 13 0 0 1 0 26h-29q18 4 19 29M-55-17v-26a13 13 0 0 1 26 0v24-33a13 13 0 0 1 26 0v34-31a13 13 0 0 1 26 0v42-28a13 13 0 0 1 26 0v49L35 59v15h-85" stroke="#e8c69c"/>
+</g>
+<text x="442" y="278" fill="#fff1dc" font-family="Segoe UI,sans-serif" font-size="24" text-anchor="middle">Closed fist</text>
+</svg>

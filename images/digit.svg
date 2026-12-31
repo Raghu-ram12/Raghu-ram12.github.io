@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.2" fill="#4f473a"/></pattern></defs>
+<rect width="640" height="320" fill="url(#grid)"/>
+<rect x="60" y="55" width="184" height="210" rx="14" stroke="#e8c69c" fill="#24211b"/>
+<g stroke-width="14">
+<path d="M106 111q39-18 99-18-48 61-66 128M126 157l70-11" stroke="#ff9157"/>
+</g>
+<path d="M244 160h132m-17-17 17 17-17 17" stroke="#ff9157"/>
+<text x="310" y="135" fill="#fff1dc" font-family="Segoe UI,sans-serif" font-size="24" text-anchor="middle">ONNX</text>
+<rect x="398" y="55" width="184" height="210" rx="14" stroke="#e8c69c" fill="#24211b"/>
+<text x="490" y="211" font-size="148" text-anchor="middle" font-family="Consolas" fill="#ff9157">7</text>
+</svg>
