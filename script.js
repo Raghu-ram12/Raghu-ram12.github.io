@@ -127,3 +127,22 @@ function updateNavigation() {
 }
 ["scroll", "resize", "hashchange", "load"].forEach(type => window.addEventListener(type, updateNavigation));
 updateNavigation();
+
+// Use viewport coordinates so feedback stays at the click during anchor scrolling.
+const clickEffects = matchMedia("(prefers-reduced-motion: no-preference) and (forced-colors: none)");
+document.addEventListener("click", event => {
+    if (!clickEffects.matches || !event.detail || event.pointerType === "touch" ||
+        event.target.closest("#motion") || document.body.classList.contains("motion-paused")) return;
+
+    const pulse = document.createElement("span");
+    pulse.className = "click-pulse";
+    pulse.setAttribute("aria-hidden", "true");
+    pulse.style.left = event.clientX + "px";
+    pulse.style.top = event.clientY + "px";
+    pulse.innerHTML = `<svg viewBox="0 0 52 52">
+        <circle cx="26" cy="26" r="15"/>
+        <path d="M26 2v5m0 38v5M2 26h5m38 0h5M9 9l4 4m26 26 4 4M9 43l4-4m26-26 4-4"/>
+    </svg>`;
+    document.body.append(pulse);
+    setTimeout(() => pulse.remove(), 400);
+});

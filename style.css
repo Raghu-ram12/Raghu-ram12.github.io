@@ -134,6 +134,33 @@ footer p { font-size: 1rem }
 }
 ::selection { background: #ffd5ac; color: var(--bg) }
 
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  body { cursor: url("images/cursor.svg") 2 2, auto }
+  a, button { cursor: url("images/cursor-link.svg") 12 3, pointer }
+  p, h1, h2, h3, .date, .badge, .tag, .stat-item { cursor: text }
+}
+
+.click-pulse {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  width: 52px;
+  height: 52px;
+  margin: -26px;
+  color: var(--accent);
+  filter: drop-shadow(0 0 1px var(--bg));
+  animation: click-pulse 360ms ease-out forwards;
+}
+.click-pulse svg { width: 100%; height: 100% }
+@keyframes click-pulse {
+  from { transform: scale(.25); opacity: 1 }
+  45% { opacity: .95 }
+  to { transform: scale(1.1); opacity: 0 }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .click-pulse { display: none }
+}
+
 #motion {
   position: absolute;
   bottom: 6%;

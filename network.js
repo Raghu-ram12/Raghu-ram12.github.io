@@ -231,6 +231,7 @@
     }
     toggle.addEventListener("click", () => {
         paused = !paused;
+        document.body.classList.toggle("motion-paused", paused);
         toggle.title = paused ? "Play animations" : "Pause animations";
         toggle.setAttribute("aria-label", toggle.title);
         toggle.querySelector("path").setAttribute("d", paused ? "M7 5l11 7-11 7Z" : "M9 6v12m6-12v12");
