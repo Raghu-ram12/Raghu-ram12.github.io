@@ -4,13 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Raghu Ram Pentela | Computer Science &amp; Machine Learning at Aditya University, Surampalem</title>
-    <noscript>
-      <style>
-        #navbar { position: static }
-        #navbar .nav-container { height: auto; flex-wrap: wrap }
-        #navbar .nav-links { position: static; max-height: none }
-      </style>
-    </noscript>
+    <meta name="description" content="Explore Raghu Ram Pentela’s machine learning and computer vision projects, from a NumPy neural network library to browser-based gesture recognition.">
+    <meta name="theme-color" content="#171613">
+    <link rel="canonical" href="https://raghu-ram12.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://raghu-ram12.github.io/">
+    <meta property="og:title" content="Raghu Ram Pentela | Machine Learning &amp; Computer Vision">
+    <meta property="og:description" content="Neural networks from scratch, browser-based computer vision and interactive visualizations. Explore my projects, experience and résumé.">
+    <meta property="og:image" content="https://raghu-ram12.github.io/images/social-preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Raghu Ram Pentela — Machine learning and computer vision, beside a wireframe neural network.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Raghu Ram Pentela | Machine Learning &amp; Computer Vision">
+    <meta name="twitter:description" content="Explore my machine learning projects, research interests and résumé.">
+    <meta name="twitter:image" content="https://raghu-ram12.github.io/images/social-preview.png">
+    <meta name="twitter:image:alt" content="Raghu Ram Pentela — Machine learning and computer vision, beside a wireframe neural network.">
     <link rel="icon" href="favicon.svg" />
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -19,9 +28,19 @@
     <a class="skip" href="#home">Skip to content</a>
     <nav id="navbar" aria-label="Main">
       <div class="nav-container">
-        <a class="brand" href="#home"><img src="favicon.svg" width="36" height="36" alt="">Raghu Ram Pentela</a>
+        <a class="brand" href="#home">
+          <svg class="brand-mark" aria-hidden="true" viewBox="0 0 40 40">
+            <path pathLength="1" d="M6 35V6h17a8 8 0 0 1 0 16H15L31 35"/>
+            <circle cx="6" cy="34" r="4" fill="currentColor"/>
+            <circle cx="31" cy="34" r="5" fill="var(--ink)"/>
+          </svg>
+          Raghu Ram Pentela
+        </a>
         <button id="menu-toggle" aria-expanded="false" aria-controls="links" aria-label="Navigation menu" hidden>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+            <path d="M5 5l14 14M19 5 5 19"/>
+          </svg>
         </button>
         <ul id="links" class="nav-links">
           <li><a href="#home">Home</a></li>
@@ -32,7 +51,48 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
       </div>
+      <span class="load-line" aria-hidden="true"></span>
     </nav>
+    <script>
+      // Finish the current sweep after load. Never delay navigation or first paint.
+      (() => {
+        const line = document.querySelector(".load-line");
+        if (!matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+        const nav = line.parentElement;
+        nav.classList.add("loading");
+        const finish = () => nav.classList.remove("loading");
+        line.addEventListener("animationcancel", finish);
+        line.addEventListener("animationend", finish);
+        window.addEventListener("load", () => {
+          line.addEventListener("animationiteration", finish, { once: true });
+        }, { once: true });
+      })();
+
+      // Collapse the menu before first paint, but only after its controls work.
+      (() => {
+        const menu = document.querySelector("#menu-toggle");
+        const nav = document.querySelector("#navbar");
+        const close = () => menu.setAttribute("aria-expanded", "false");
+        menu.addEventListener("click", () => {
+          menu.setAttribute("aria-expanded", menu.getAttribute("aria-expanded") !== "true");
+        });
+        document.addEventListener("click", event => {
+          if (!menu.contains(event.target)) close();
+        });
+        document.addEventListener("focusin", event => {
+          if (!nav.contains(event.target)) close();
+        });
+        nav.addEventListener("keydown", event => {
+          if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+            close();
+            menu.focus();
+          }
+        });
+        matchMedia("(max-width: 57rem)").addEventListener("change", close);
+        window.addEventListener("pageshow", close);
+        menu.hidden = false;
+      })();
+    </script>
 
     <main>
       <section tabindex="-1" id="home">
@@ -94,6 +154,7 @@
       <!-- Journey / Timeline -->
       <section tabindex="-1" id="journey">
         <h2>My Journey</h2>
+        <!-- Static fallback when scripts are off. Edit journey in script.js. -->
         <div class="timeline">
           <div class="timeline-item">
             <div class="timeline-dot"></div>
@@ -129,18 +190,53 @@
       <!-- Projects -->
       <section tabindex="-1" id="projects">
         <h2>Featured Work</h2>
+        <div id="project-filters" hidden>
+          <div role="group" aria-label="Filter projects by topic">
+            <button type="button" value="all">All projects</button>
+            <button type="button" value="ml">ML &amp; Data</button>
+            <button type="button" value="vision">Computer Vision</button>
+            <button type="button" value="web">Web &amp; APIs</button>
+            <button type="button" value="algorithms">Algorithms</button>
+            <button type="button" value="visual">Visualization</button>
+          </div>
+          <span id="project-count" role="status" aria-atomic="true"></span>
+        </div>
 
-        <!-- Featured Projects will be injected here -->
-        <div id="featured-projects-container" class="projects-grid"></div>
+        <!-- script.js enhances these basic links with the illustrated cards. -->
+        <div id="featured-projects-container" class="projects-grid">
+          <ul class="project-index">
+            <li><a href="https://github.com/Raghu-ram12/feed_forward_neural_net">Neural Network from Scratch</a></li>
+            <li><a href="https://github.com/Raghu-ram12/camThrow">CamThrow · Rock Paper Scissors</a>
+              <a href="https://camthrow.vercel.app/" aria-label="Live demo for CamThrow">Live demo</a></li>
+            <li><a href="https://github.com/Raghu-ram12/DIgit-Recognizer">Digit Recognizer</a>
+              <a href="https://digit-recognizer-amber.vercel.app/" aria-label="Live demo for Digit Recognizer">Live demo</a></li>
+            <li><a href="https://github.com/Raghu-ram12/weather-data-analytics">Weather Data Analytics</a></li>
+            <li><a href="https://github.com/Raghu-ram12/leetcode_complexity_insight">LeetCode Complexity Insight</a></li>
+            <li><a href="https://github.com/Raghu-ram12/Linear_Algebra_Visulizer">Linear Algebra Visualizer</a></li>
+          </ul>
+        </div>
 
         <!-- Grid for remaining projects -->
         <h2 class="sub-heading">More Projects</h2>
-        <div id="more-projects-container" class="projects-grid"></div>
+        <div id="more-projects-container" class="projects-grid">
+          <ul class="project-index">
+            <li><a href="https://github.com/Raghu-ram12/principal_component_analysis_scratch">Principal Component Analysis</a></li>
+            <li><a href="https://github.com/Raghu-ram12/machine_learning_projects">ML Algorithms from Scratch</a></li>
+            <li><a href="https://github.com/Raghu-ram12/hand_gesture_classification">Hand Gesture Classifier</a></li>
+            <li><a href="https://github.com/Raghu-ram12/graphVisualizer">Graph Visualizer</a></li>
+            <li><a href="https://github.com/Raghu-ram12/open_cv_projects">Gesture Controlled Volume</a>
+              <a href="demo_videos/volume_control_demo.mp4" aria-label="Video demo for Gesture Controlled Volume">Video demo</a></li>
+            <li><a href="https://github.com/Raghu-ram12/simulations">Projectile Motion Simulator</a>
+              <a href="demo_videos/projectile_demo.mp4" aria-label="Video demo for Projectile Motion Simulator">Video demo</a></li>
+          </ul>
+        </div>
+        <a class="back-top" href="#home">Back to top <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
       </section>
 
       <!-- Skills -->
       <section tabindex="-1" id="skills">
         <h2>Technical Skills</h2>
+        <!-- Static fallback when scripts are off. Edit skillGroups in script.js. -->
         <div class="skills-layout">
           <div class="skill-category glass-card">
             <h3>Machine Learning</h3>
@@ -195,6 +291,7 @@
           </div>
         </div>
         <h3 class="sub-heading">Certifications</h3>
+        <!-- Static fallback when scripts are off. Edit certifications in script.js. -->
         <ul class="credentials">
           <li>IBM · Deep Learning and Neural Networks with Keras <time datetime="2026-08">Aug 2026</time></li>
           <li>IBM · Machine Learning with Python <time datetime="2026-07">Jul 2026</time></li>
