@@ -5,7 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Raghu Ram Pentela | Computer Science &amp; Machine Learning at Aditya University, Surampalem</title>
     <meta name="description" content="Explore Raghu Ram Pentela’s machine learning and computer vision projects, from a NumPy neural network library to browser-based gesture recognition.">
-    <meta name="theme-color" content="#171613">
+    <meta name="theme-color" content="#121211">
+    <script>
+      // Apply the saved palette before the stylesheet paints the page.
+      try {
+        if (localStorage.getItem("portfolio-theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+        }
+      } catch { /* Use the default dark palette if storage is unavailable. */ }
+    </script>
     <link rel="canonical" href="https://raghu-ram12.github.io/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://raghu-ram12.github.io/">
@@ -50,10 +58,46 @@
           <li><a href="#skills">Skills</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
+        <button id="theme-toggle" type="button" hidden>
+          <svg class="sun" aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+          </svg>
+          <svg class="moon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+          </svg>
+        </button>
       </div>
       <span class="load-line" aria-hidden="true"></span>
     </nav>
     <script>
+      (() => {
+        const root = document.documentElement;
+        const button = document.querySelector("#theme-toggle");
+        const color = document.querySelector('meta[name="theme-color"]');
+        const compact = matchMedia("(max-width: 57rem)");
+        // Keep keyboard order aligned with the visible header controls.
+        function placeToggle() {
+          if (compact.matches) document.querySelector("#menu-toggle").before(button);
+          else document.querySelector("#links").after(button);
+        }
+        placeToggle();
+        compact.addEventListener("change", placeToggle);
+        function setTheme(theme) {
+          root.dataset.theme = theme;
+          button.title = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+          button.setAttribute("aria-label", button.title);
+          color.content = getComputedStyle(root).getPropertyValue("--bg").trim();
+        }
+        setTheme(root.dataset.theme || "dark");
+        button.addEventListener("click", () => {
+          setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+          try { localStorage.setItem("portfolio-theme", root.dataset.theme); }
+          catch { /* Theme switching still works for this visit. */ }
+        });
+        button.hidden = false;
+      })();
+
       // Finish the current sweep after load. Never delay navigation or first paint.
       (() => {
         const line = document.querySelector(".load-line");

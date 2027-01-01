@@ -5,7 +5,7 @@
 const skillGroups = [
     {
         title: "Machine Learning",
-        skills: ["PyTorch", "NumPy", "Keras", "scikit-learn", "OpenCV", "ONNX Runtime", "MediaPipe", "EasyOCR", "Gemini API"],
+        skills: ["PyTorch", "NumPy", "Keras", "scikit-learn", "OpenCV", "ONNX Runtime", "MediaPipe"],
     },
     {
         title: "Data & Analysis",
@@ -13,11 +13,11 @@ const skillGroups = [
     },
     {
         title: "Web & Deployment",
-        skills: ["FastAPI", "Pydantic", "React", "HTML & CSS", "Docker", "Vercel"],
+        skills: ["FastAPI", "Pydantic", "HTML & CSS",  "Vercel"],
     },
     {
         title: "Languages & Tools",
-        skills: ["Python", "C", "C++", "JavaScript", "TypeScript", "Git", "uv", "Data structures and algorithms"],
+        skills: ["Python", "C", "C++", "JavaScript", "Git", "uv", "Data structures and algorithms"],
     },
 ];
 
@@ -48,6 +48,7 @@ const certifications = [
     { issuer: "IBM", title: "Machine Learning with Python", date: "2026-07" },
     { issuer: "Microsoft", title: "Power Platform Fundamentals", date: "2026-02" },
     { issuer: "Microsoft Office Specialist", title: "Excel Associate", date: "2025-11" },
+    
 ];
 
 // --- PROJECT DATA ---
