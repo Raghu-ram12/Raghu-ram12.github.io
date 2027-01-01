@@ -1,0 +1,201 @@
+{
+  "topics": {
+    "ml": "ML & Data",
+    "vision": "Computer Vision",
+    "web": "Web & APIs",
+    "algorithms": "Algorithms",
+    "visual": "Visualization"
+  },
+  "featured": [
+    {
+      "title": "CamThrow · Rock Paper Scissors",
+      "image": "images/camthrow.svg",
+      "alt": "A camera classifies a hand gesture as rock, paper or scissors.",
+      "categories": [
+        "ml",
+        "vision",
+        "web"
+      ],
+      "tags": [
+        "PyTorch",
+        "CNN",
+        "ONNX Runtime Web"
+      ],
+      "outcome": "94.14% test accuracy on 989 HaGRID images",
+      "description": "I trained a CNN to recognize hand gestures. The game runs inference in the browser, so camera frames stay on the player’s device.",
+      "github": "https://github.com/Raghu-ram12/camThrow",
+      "demo": "https://camthrow.vercel.app/"
+    },
+    {
+      "title": "Neural Network from Scratch",
+      "image": "images/network.svg",
+      "alt": "Signals move through two hidden layers toward the output.",
+      "categories": [
+        "ml",
+        "algorithms"
+      ],
+      "tags": [
+        "Python",
+        "NumPy",
+        "Deep Learning"
+      ],
+      "outcome": "Four optimizers to compare",
+      "description": "I built dense, convolutional and pooling layers in NumPy. With backpropagation in place, I can compare how each optimizer updates the weights.",
+      "github": "https://github.com/Raghu-ram12/feed_forward_neural_net",
+      "demo": ""
+    },
+    {
+      "title": "Digit Recognizer",
+      "image": "images/digit.svg",
+      "alt": "A handwritten seven passes through a model that predicts the digit 7.",
+      "categories": [
+        "ml",
+        "vision",
+        "web"
+      ],
+      "tags": [
+        "Python",
+        "FastAPI",
+        "ONNX"
+      ],
+      "outcome": "Handwritten digits recognized through an API",
+      "description": "I built a web app that sends a handwritten digit to a FastAPI endpoint. The endpoint runs an ONNX model and returns the predicted digit.",
+      "github": "https://github.com/Raghu-ram12/DIgit-Recognizer",
+      "demo": "https://digit-recognizer-amber.vercel.app/"
+    },
+    {
+      "title": "Linear Algebra Visualizer",
+      "image": "images/vectors.svg",
+      "alt": "A square transforms into a skewed parallelogram on a coordinate grid.",
+      "categories": [
+        "visual"
+      ],
+      "tags": [
+        "Python",
+        "Tkinter"
+      ],
+      "outcome": "Interactive 3D vector transformations",
+      "description": "To make linear transformations easier to see, I built a Tkinter tool that lets users manipulate 3D vectors and inspect how they change.",
+      "github": "https://github.com/Raghu-ram12/Linear_Algebra_Visulizer",
+      "demo": ""
+    }
+  ],
+  "more": [
+    {
+      "title": "Weather Data Analytics",
+      "image": "images/weather.svg",
+      "alt": "Illustrative weather trends for two cities over time.",
+      "categories": [
+        "ml",
+        "visual"
+      ],
+      "tags": [
+        "Python",
+        "Pandas",
+        "Seaborn"
+      ],
+      "outcome": "Daily weather across 10 Indian cities, 2000–2024",
+      "description": "I worked in a team of four to analyze daily records, compare city trends in a Jupyter notebook and present our findings together.",
+      "github": "https://github.com/Raghu-ram12/weather-data-analytics",
+      "demo": ""
+    },
+    {
+      "title": "LeetCode Complexity Insight",
+      "image": "images/complexity.svg",
+      "alt": "A code sample connects to constant, linear and quadratic growth curves.",
+      "categories": [
+        "web",
+        "algorithms"
+      ],
+      "tags": [
+        "JavaScript",
+        "Chrome Extension",
+        "Gemini API"
+      ],
+      "outcome": "Time and space complexity in plain English",
+      "description": "I built a Chrome extension to explain the cost of a LeetCode submission. It uses Gemini to describe time and space complexity in plain English.",
+      "github": "https://github.com/Raghu-ram12/leetcode_complexity_insight",
+      "demo": ""
+    },
+    {
+      "title": "Principal Component Analysis",
+      "image": "images/pca.svg",
+      "alt": "Points projected onto the axis of greatest variance.",
+      "categories": [
+        "ml",
+        "algorithms"
+      ],
+      "tags": [
+        "Python",
+        "NumPy",
+        "PCA"
+      ],
+      "description": "I implemented PCA in NumPy to explore how to reduce the number of features while retaining variance. A scikit-learn-style interface lets me fit a projection and apply it to new data.",
+      "github": "https://github.com/Raghu-ram12/principal_component_analysis_scratch",
+      "demo": ""
+    },
+    {
+      "title": "ML Algorithms from Scratch",
+      "image": "images/models.svg",
+      "alt": "A decision boundary separates two groups of sample points.",
+      "categories": [
+        "ml",
+        "algorithms"
+      ],
+      "tags": [
+        "Python",
+        "NumPy"
+      ],
+      "description": "To understand the math behind predictions and clustering, I implemented linear regression, KNN, a decision tree, K-means and SVM in Python and NumPy.",
+      "github": "https://github.com/Raghu-ram12/machine_learning_projects",
+      "demo": ""
+    },
+    {
+      "title": "Graph Visualizer",
+      "image": "images/graph.svg",
+      "alt": "A traversal branches from the starting vertex to its neighbors.",
+      "categories": [
+        "algorithms",
+        "visual"
+      ],
+      "tags": [
+        "Python",
+        "pygame-ce"
+      ],
+      "description": "I built a graph editor to compare search strategies. Draw a graph and watch BFS and DFS visit its vertices in different orders.",
+      "github": "https://github.com/Raghu-ram12/graphVisualizer",
+      "demo": ""
+    },
+    {
+      "title": "Gesture Controlled Volume",
+      "image": "images/gesture_volume.svg",
+      "alt": "The gap between thumb and index finger controls the speaker volume.",
+      "categories": [
+        "vision"
+      ],
+      "tags": [
+        "Python",
+        "OpenCV",
+        "MediaPipe"
+      ],
+      "description": "I used OpenCV and MediaPipe to control audio without a keyboard. Moving the thumb and index finger apart or together adjusts the volume.",
+      "github": "https://github.com/Raghu-ram12/open_cv_projects",
+      "demo": "demo_videos/volume_control_demo.mp4"
+    },
+    {
+      "title": "Projectile Motion Simulator",
+      "image": "images/projectile.svg",
+      "alt": "A parabolic flight path with the launch angle and peak height marked.",
+      "categories": [
+        "visual"
+      ],
+      "tags": [
+        "C",
+        "ncurses"
+      ],
+      "description": "I built a C and ncurses simulator to show how launch conditions affect flight. Enter a speed and angle to watch the projectile trace its path in the terminal.",
+      "github": "https://github.com/Raghu-ram12/simulations",
+      "demo": "demo_videos/projectile_demo.mp4"
+    }
+  ]
+}

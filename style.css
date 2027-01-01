@@ -97,13 +97,13 @@ nav { position: sticky; top: 0; z-index: 4; background: var(--bg); border-bottom
   from { stroke-dashoffset: 1 }
   to { stroke-dashoffset: 0 }
 }
-@keyframes intro-reveal {
-  0%, 64% { clip-path: inset(0) }
-  100% { clip-path: inset(0 0 100%); visibility: hidden }
+@keyframes intro-fade {
+  from { opacity: 1 }
+  to { opacity: 0 }
 }
 @keyframes intro-name {
-  from { opacity: 0; transform: translateY(.45em) }
-  to { opacity: 1; transform: translateY(0) }
+  from { opacity: 0 }
+  to { opacity: 1 }
 }
 @keyframes intro-line {
   from { transform: scaleX(0) }
@@ -115,25 +115,25 @@ nav { position: sticky; top: 0; z-index: 4; background: var(--bg); border-bottom
     display: grid; place-content: center; justify-items: center; gap: 1rem;
     background: radial-gradient(ellipse at center, var(--bg) 16%, transparent 85%),
       radial-gradient(var(--line) .85px, transparent 1px) center / 24px 24px var(--bg);
-    animation: intro-reveal 1150ms cubic-bezier(.76, 0, .24, 1) both;
+    animation: intro-fade 900ms ease-in-out 1600ms both;
   }
   .intro .brand-mark {
     width: clamp(4rem, 11vmin, 7rem); height: auto;
   }
   .intro path {
     stroke-dasharray: 1;
-    animation: draw-mark 540ms ease-in-out both;
+    animation: draw-mark 1170ms ease-in-out both;
   }
-  .intro circle:last-child { animation: intro-name 160ms 440ms both }
+  .intro circle:last-child { animation: intro-name 350ms 950ms both }
   .intro span {
     font: italic clamp(1.65rem, 4vmin, 3rem)/1.2 Georgia, serif;
     letter-spacing: -.04em;
-    animation: intro-name 350ms 180ms ease-out both;
+    animation: intro-name 770ms 380ms ease-out both;
   }
   .intro::after {
     content: ""; position: absolute; inset: auto 0 0; height: 3px;
     background: var(--accent);
-    animation: intro-line 740ms ease-in-out both;
+    animation: intro-line 1600ms ease-in-out both;
   }
 }
 .nav-links { list-style: none; gap: clamp(1.25rem, 2.8vw, 2.75rem) }
@@ -236,24 +236,26 @@ h1 span { display: block; font-style: italic; color: var(--accent) }
   justify-content: space-between; margin-bottom: 1.5rem;
 }
 #project-filters [role="group"] { display: flex; flex-wrap: wrap; gap: .75rem }
-#all-projects summary, #project-filters button {
+#all-projects :is(summary, button), #project-filters button {
   background: var(--bg); color: var(--ink); font: inherit; font-weight: 500;
   padding: .5rem .95rem; min-height: 48px; border-radius: .35rem; border: 1px solid var(--control);
 }
-#all-projects summary:hover, #project-filters button:hover { color: var(--accent); border-color: var(--accent) }
+#all-projects :is(summary, button):hover, #project-filters button:hover { color: var(--accent); border-color: var(--accent) }
 #project-filters button[aria-pressed="true"] {
   color: var(--bg); background: var(--accent); border-color: var(--accent);
   text-decoration: underline; text-underline-offset: .25rem;
 }
 #project-count { font: 1rem/1.5 Consolas, monospace; color: var(--muted) }
 .outcome { display: block; margin-top: 1rem; line-height: 1.45 }
-#all-projects summary {
+#all-projects :is(summary, button:not([hidden])) {
   width: fit-content; margin: 1.5rem auto; cursor: pointer; list-style: none;
   display: flex; align-items: center; gap: .75rem;
 }
 #all-projects summary::-webkit-details-marker { display: none }
-#all-projects summary::after { content: ""; width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-2px) }
-#all-projects[open] summary::after { transform: rotate(225deg) translateY(-2px) }
+#all-projects[open]:has(> button:not([hidden])) summary { display: none }
+#more-projects-container { margin-top: 1.5rem }
+#all-projects :is(summary, button)::after { content: ""; width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-2px) }
+#all-projects[open] :is(summary, button)::after { transform: rotate(225deg) translateY(-2px) }
 #all-projects[open] summary span:first-child, #all-projects:not([open]) summary span:last-child { display: none }
 a[href^="mailto:"] { overflow-wrap: anywhere }
 .back-top { width: fit-content; min-height: 48px; margin: 1.5rem 0 0 auto; color: var(--accent) }

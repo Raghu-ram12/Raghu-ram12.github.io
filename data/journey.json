@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Programming in C",
+    "date": "Terminal games and simulations",
+    "description": "I learned pointers, memory management and data structures in C. I used ncurses to build Snake and a projectile simulator that runs at 60 frames per second."
+  },
+  {
+    "title": "Machine learning from scratch",
+    "date": "2026 · Python and NumPy",
+    "description": "I implemented five ML algorithms, principal component analysis and a neural network library. Writing the training loops helped me understand how gradients change model weights."
+  },
+  {
+    "title": "Machine Learning Intern",
+    "date": "December 2026 · InAmigos Foundation · Remote",
+    "description": "I built and tested a classifier that distinguishes an open palm from a closed fist using webcam images or uploads. I also wrote a guide to machine learning fundamentals and project stages."
+  }
+]

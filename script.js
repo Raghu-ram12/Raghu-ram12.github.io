@@ -1,148 +1,32 @@
-// PORTFOLIO CONTENT — edit the lists below, save, and refresh the page.
-
-// SKILLS — add a quoted skill to an existing list or copy a whole group.
-// { title: "New category", skills: ["First skill", "Second skill"] },
-const skillGroups = [
-    {
-        title: "Machine Learning",
-        skills: ["PyTorch", "NumPy", "Keras", "scikit-learn", "OpenCV", "ONNX Runtime", "MediaPipe"],
-    },
-    {
-        title: "Data & Analysis",
-        skills: ["pandas", "Matplotlib", "Seaborn", "Jupyter", "SQL", "SQLite", "Excel", "Power Platform"],
-    },
-    {
-        title: "Web & Deployment",
-        skills: ["FastAPI", "Pydantic", "HTML & CSS",  "Vercel"],
-    },
-    {
-        title: "Languages & Tools",
-        skills: ["Python", "C", "C++", "JavaScript", "Git", "uv", "Data structures and algorithms"],
-    },
-];
-
-// JOURNEY — displayed in list order. The date can also be a short subtitle.
-// { title: "Role or milestone", date: "Month Year · Organization", description: "What I did." },
-const journey = [
-    {
-        title: "Programming in C",
-        date: "Terminal games and simulations",
-        description: "I learned pointers, memory management and data structures in C. I used ncurses to build Snake and a projectile simulator that runs at 60 frames per second.",
-    },
-    {
-        title: "Machine learning from scratch",
-        date: "2026 · Python and NumPy",
-        description: "I implemented five ML algorithms, principal component analysis and a neural network library. Writing the training loops helped me understand how gradients change model weights.",
-    },
-    {
-        title: "Machine Learning Intern",
-        date: "December 2026 · InAmigos Foundation · Remote",
-        description: "I built and tested a classifier that distinguishes an open palm from a closed fist using webcam images or uploads. I also wrote a guide to machine learning fundamentals and project stages.",
-    },
-];
-
-// CERTIFICATIONS — use YYYY-MM. The newest appears first automatically.
-// { issuer: "Organization", title: "Certificate name", date: "2027-01" },
-const certifications = [
-    { issuer: "IBM", title: "Deep Learning and Neural Networks with Keras", date: "2026-08" },
-    { issuer: "IBM", title: "Machine Learning with Python", date: "2026-07" },
-    { issuer: "Microsoft", title: "Power Platform Fundamentals", date: "2026-02" },
-    { issuer: "Microsoft Office Specialist", title: "Excel Associate", date: "2025-11" },
-    
-];
-
-// --- PROJECT DATA ---
-// Add new projects to these arrays to automatically update the portfolio!
-
-const GH = "https://github.com/Raghu-ram12/";
-
-const featuredProjects = [
-    { title: "CamThrow · Rock Paper Scissors", image: "images/camthrow.svg",
-      alt: "A camera classifies a hand gesture as rock, paper or scissors.",
-      categories: ["ml", "vision", "web"],
-      tags: ["PyTorch", "CNN", "ONNX Runtime Web"],
-      outcome: "94.14% test accuracy on 989 HaGRID images",
-      description: "I trained a CNN to recognize hand gestures. The game runs inference in the browser, so camera frames stay on the player’s device.",
-      github: GH + "camThrow", demo: "https://camthrow.vercel.app/" },
-    { title: "Neural Network from Scratch", image: "images/network.svg",
-      alt: "Signals move through two hidden layers toward the output.",
-      categories: ["ml", "algorithms"],
-      tags: ["Python", "NumPy", "Deep Learning"],
-      outcome: "Four optimizers to compare",
-      description: "I built dense, convolutional and pooling layers in NumPy. With backpropagation in place, I can compare how each optimizer updates the weights.",
-      github: GH + "feed_forward_neural_net", demo: "" },
-    { title: "Digit Recognizer", image: "images/digit.svg",
-      alt: "A handwritten seven passes through a model that predicts the digit 7.",
-      categories: ["ml", "vision", "web"],
-      tags: ["Python", "FastAPI", "ONNX"],
-      outcome: "Handwritten digits recognized through an API",
-      description: "I built a web app that sends a handwritten digit to a FastAPI endpoint. The endpoint runs an ONNX model and returns the predicted digit.",
-      github: GH + "DIgit-Recognizer", demo: "https://digit-recognizer-amber.vercel.app/" },
-    { title: "Linear Algebra Visualizer", image: "images/vectors.svg",
-      alt: "A square transforms into a skewed parallelogram on a coordinate grid.",
-      categories: ["visual"],
-      tags: ["Python", "Tkinter"],
-      outcome: "Interactive 3D vector transformations",
-      description: "To make linear transformations easier to see, I built a Tkinter tool that lets users manipulate 3D vectors and inspect how they change.",
-      github: GH + "Linear_Algebra_Visulizer", demo: "" }
-];
-
-const moreProjects = [
-    { title: "Weather Data Analytics", image: "images/weather.svg",
-      alt: "Illustrative weather trends for two cities over time.",
-      categories: ["ml", "visual"],
-      tags: ["Python", "Pandas", "Seaborn"],
-      outcome: "Daily weather across 10 Indian cities, 2000–2024",
-      description: "I worked in a team of four to analyze daily records, compare city trends in a Jupyter notebook and present our findings together.",
-      github: GH + "weather-data-analytics", demo: "" },
-    { title: "LeetCode Complexity Insight", image: "images/complexity.svg",
-      alt: "A code sample connects to constant, linear and quadratic growth curves.",
-      categories: ["web", "algorithms"],
-      tags: ["JavaScript", "Chrome Extension", "Gemini API"],
-      outcome: "Time and space complexity in plain English",
-      description: "I built a Chrome extension to explain the cost of a LeetCode submission. It uses Gemini to describe time and space complexity in plain English.",
-      github: GH + "leetcode_complexity_insight", demo: "" },
-    { title: "Principal Component Analysis", image: "images/pca.svg",
-      alt: "Points projected onto the axis of greatest variance.",
-      categories: ["ml", "algorithms"],
-      tags: ["Python", "NumPy", "PCA"],
-      description: "I implemented PCA in NumPy to explore how to reduce the number of features while retaining variance. A scikit-learn-style interface lets me fit a projection and apply it to new data.",
-      github: GH + "principal_component_analysis_scratch", demo: "" },
-    { title: "ML Algorithms from Scratch", image: "images/models.svg",
-      alt: "A decision boundary separates two groups of sample points.",
-      categories: ["ml", "algorithms"],
-      tags: ["Python", "NumPy"],
-      description: "To understand the math behind predictions and clustering, I implemented linear regression, KNN, a decision tree, K-means and SVM in Python and NumPy.",
-      github: GH + "machine_learning_projects", demo: "" },
-    { title: "Graph Visualizer", image: "images/graph.svg",
-      alt: "A traversal branches from the starting vertex to its neighbors.",
-      categories: ["algorithms", "visual"],
-      tags: ["Python", "pygame-ce"],
-      description: "I built a graph editor to compare search strategies. Draw a graph and watch BFS and DFS visit its vertices in different orders.",
-      github: GH + "graphVisualizer", demo: "" },
-    { title: "Gesture Controlled Volume", image: "images/gesture_volume.svg",
-      alt: "The gap between thumb and index finger controls the speaker volume.",
-      categories: ["vision"],
-      tags: ["Python", "OpenCV", "MediaPipe"],
-      description: "I used OpenCV and MediaPipe to control audio without a keyboard. Moving the thumb and index finger apart or together adjusts the volume.",
-      github: GH + "open_cv_projects", demo: "demo_videos/volume_control_demo.mp4" },
-    { title: "Projectile Motion Simulator", image: "images/projectile.svg",
-      alt: "A parabolic flight path with the launch angle and peak height marked.",
-      categories: ["visual"],
-      tags: ["C", "ncurses"],
-      description: "I built a C and ncurses simulator to show how launch conditions affect flight. Enter a speed and angle to watch the projectile trace its path in the terminal.",
-      github: GH + "simulations", demo: "demo_videos/projectile_demo.mp4" }
-];
-
-// --- DISPLAY LOGIC — no edits needed when adding items above. ---
-function renderProfile() {
-    function element(tag, className, ...children) {
-        const node = document.createElement(tag);
-        if (className) node.className = className;
-        node.append(...children);
-        return node;
+// Each section keeps its HTML fallback until its own data is ready.
+async function loadContent(name, render, fallback) {
+    if (location.protocol === "file:") return fallback?.();
+    try {
+        const response = await fetch(`data/${name}.json`);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        // An anchor may already be in view when cards replace the shorter fallback.
+        const target = document.querySelector("section:target");
+        const aligned = target && scrollY > 0 &&
+            (Math.abs(target.getBoundingClientRect().top - nav.offsetHeight) < 2 ||
+             (target.getBoundingClientRect().top >= nav.offsetHeight &&
+              scrollY + innerHeight >= document.documentElement.scrollHeight - 2));
+        render(data);
+        if (aligned) target.scrollIntoView({ behavior: "instant" });
+    } catch (error) {
+        console.warn(`Using offline fallback for ${name}.`, error);
+        fallback?.();
     }
+}
 
+function element(tag, className, ...children) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    node.append(...children);
+    return node;
+}
+
+function renderSkills(skillGroups) {
     const groups = skillGroups.map(({ title, skills }) =>
         element("div", "skill-category glass-card",
             element("h3", "", title),
@@ -150,7 +34,9 @@ function renderProfile() {
         )
     );
     document.querySelector(".skills-layout").replaceChildren(...groups);
+}
 
+function renderJourney(journey) {
     const milestones = journey.map(({ title, date, description }) =>
         element("div", "timeline-item",
             element("div", "timeline-dot"),
@@ -162,7 +48,9 @@ function renderProfile() {
         )
     );
     document.querySelector(".timeline").replaceChildren(...milestones);
+}
 
+function renderCertifications(certifications) {
     const month = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
     const credentials = [...certifications]
         .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
@@ -179,71 +67,107 @@ function renderProfile() {
         });
     document.querySelector(".credentials").replaceChildren(...credentials);
 }
-renderProfile();
 
-function projectCard(project) {
-    const { title, image, alt, description, tags, github, demo } = project;
-    const demoLabel = demo.endsWith(".mp4") ? "Video demo" : "Live demo";
+function projectCard({ title, image, alt, description, tags, github, demo, outcome }) {
     function link(url, label) {
-        return `<a href="${url}" aria-label="${label} for ${title}" target="_blank" rel="noopener">
-            ${label} <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>`;
+        const anchor = element("a", "", label);
+        const destination = new URL(url, document.baseURI);
+        const localVideo = location.protocol === "file:" && /^demo_videos\/[\w.-]+\.mp4$/i.test(url);
+        if (!localVideo && !["https:", "http:"].includes(destination.protocol)) throw new Error("Invalid project URL");
+        anchor.href = destination.href;
+        anchor.target = "_blank";
+        anchor.rel = "noopener";
+        anchor.setAttribute("aria-label", `${label} for ${title}`);
+        anchor.insertAdjacentHTML("beforeend", '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg>');
+        return anchor;
     }
-    return `<article class="project-card glass-card">
-        <img src="${image}" alt="${alt}" loading="lazy" decoding="async">
-        <div class="card-content">
-            <h3>${title}</h3>
-            ${project.outcome ? `<strong class="outcome">${project.outcome}</strong>` : ""}
-            <div class="project-tags">${tags.map(tag => `<span class="tag">${tag}</span>`).join("")}</div>
-            <p>${description}</p>
-            <div class="project-links">
-                ${link(github, "GitHub code")}
-                ${demo ? link(demo, demoLabel) : ""}
-            </div>
-        </div>
-    </article>`;
+
+    const artwork = element("img");
+    artwork.loading = "lazy";
+    artwork.decoding = "async";
+    artwork.alt = alt;
+    artwork.src = image;
+    const content = element("div", "card-content", element("h3", "", title));
+    if (outcome) content.append(element("strong", "outcome", outcome));
+    const actions = element("div", "project-links", link(github, "GitHub code"));
+    if (demo) actions.append(link(demo, demo.endsWith(".mp4") ? "Video demo" : "Live demo"));
+    content.append(
+        element("div", "project-tags", ...tags.map(tag => element("span", "tag", tag))),
+        element("p", "", description),
+        actions
+    );
+    return element("article", "project-card glass-card", artwork, content);
 }
 
-const featuredGrid = document.querySelector("#featured-projects-container");
-const moreGrid = document.querySelector("#more-projects-container");
-const disclosure = document.querySelector("#all-projects");
-const filters = document.querySelector("#project-filters");
-const count = document.querySelector("#project-count");
+function renderProjects({ topics, featured, more }) {
+    const projects = [...featured, ...more];
+    const cards = new Map(projects.map(project => [project, projectCard(project)]));
+    const featuredGrid = document.querySelector("#featured-projects-container");
+    const moreGrid = document.querySelector("#more-projects-container");
+    const disclosure = document.querySelector("#all-projects");
+    const filters = document.querySelector("#project-filters");
+    const count = document.querySelector("#project-count");
 
-const projects = [...featuredProjects, ...moreProjects];
-
-function updateProjectCount() {
-    const shown = featuredGrid.childElementCount;
-    const total = disclosure.hidden ? shown : projects.length;
-    const prefix = !disclosure.hidden && !disclosure.open ? shown + " of " : "";
-    count.textContent = prefix + total + (total === 1 ? " project" : " projects");
-}
-disclosure.addEventListener("toggle", updateProjectCount);
-
-function showProjects(category) {
-    const all = category === "all";
-    // Combine matches in one grid so a category never leaves a half-empty group.
-    const matches = all ? featuredProjects : projects
-        .filter(project => project.categories?.includes(category));
-    featuredGrid.innerHTML = matches.map(projectCard).join("");
-    moreGrid.innerHTML = all ? moreProjects.map(projectCard).join("") : "";
-    disclosure.hidden = !all;
-    disclosure.open = false;
-    document.querySelector("#projects > h2").textContent = all ? "Featured Work" : "Projects";
-    updateProjectCount();
-    for (const button of filters.querySelectorAll("button")) {
-        button.setAttribute("aria-pressed", String(button.value === category));
+    const group = filters.querySelector('[role="group"]');
+    for (const [value, label] of Object.entries(topics)) {
+        const button = element("button", "", label);
+        button.type = "button";
+        button.value = value;
+        group.append(button);
     }
+
+    function updateProjectCount() {
+        const shown = featuredGrid.childElementCount;
+        const total = disclosure.hidden ? shown : projects.length;
+        const prefix = !disclosure.hidden && !disclosure.open ? shown + " of " : "";
+        count.textContent = prefix + total + (total === 1 ? " project" : " projects");
+    }
+    // Keep the native summary available as the no-JavaScript fallback.
+    const expandProjects = disclosure.querySelector("summary");
+    const collapseProjects = disclosure.querySelector("button");
+    collapseProjects.hidden = false;
+    disclosure.addEventListener("toggle", () => {
+        updateProjectCount();
+        if (disclosure.open) moreGrid.focus({ preventScroll: true });
+    });
+    collapseProjects.addEventListener("click", () => {
+        disclosure.open = false;
+        expandProjects.focus({ preventScroll: true });
+        expandProjects.scrollIntoView({ block: "center", behavior: "instant" });
+    });
+
+    function showProjects(category) {
+        const all = category === "all";
+        // Combine matches in one grid so a category never leaves a half-empty group.
+        const matches = all ? featured : projects.filter(project => project.categories.includes(category));
+        featuredGrid.replaceChildren(...matches.map(project => cards.get(project)));
+        moreGrid.replaceChildren(...(all ? more : []).map(project => cards.get(project)));
+        disclosure.hidden = !all || !more.length;
+        if (!all) disclosure.open = false;
+        document.querySelector("#projects > h2").textContent = all ? "Featured Work" : "Projects";
+        updateProjectCount();
+        for (const button of filters.querySelectorAll("button")) {
+            button.setAttribute("aria-pressed", String(button.value === category));
+        }
+    }
+    showProjects("all");
+    filters.hidden = false;
+    filters.addEventListener("click", event => {
+        const button = event.target.closest("button");
+        if (button && button.getAttribute("aria-pressed") !== "true") showProjects(button.value);
+    });
 }
-showProjects("all");
-filters.hidden = false;
-filters.addEventListener("click", event => {
-    const button = event.target.closest("button");
-    if (button && button.getAttribute("aria-pressed") !== "true") showProjects(button.value);
-});
 
 const nav = document.querySelector("nav");
 const links = [...nav.querySelectorAll("li a")];
 const sections = links.map(link => document.querySelector(link.hash));
+
+loadContent("projects", renderProjects, () => {
+    renderProjects(JSON.parse(document.querySelector("#offline-projects").textContent));
+});
+loadContent("skills", renderSkills);
+loadContent("journey", renderJourney);
+loadContent("certifications", renderCertifications);
 
 document.addEventListener("click", event => {
     // Let the browser own fragment history, focus and header offsets. Only

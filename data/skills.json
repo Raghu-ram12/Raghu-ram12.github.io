@@ -1,0 +1,48 @@
+[
+  {
+    "title": "Machine Learning",
+    "skills": [
+      "PyTorch",
+      "NumPy",
+      "Keras",
+      "scikit-learn",
+      "OpenCV",
+      "ONNX Runtime",
+      "MediaPipe"
+    ]
+  },
+  {
+    "title": "Data & Analysis",
+    "skills": [
+      "pandas",
+      "Matplotlib",
+      "Seaborn",
+      "Jupyter",
+      "SQL",
+      "SQLite",
+      "Excel",
+      "Power Platform"
+    ]
+  },
+  {
+    "title": "Web & Deployment",
+    "skills": [
+      "FastAPI",
+      "Pydantic",
+      "HTML & CSS",
+      "Vercel"
+    ]
+  },
+  {
+    "title": "Languages & Tools",
+    "skills": [
+      "Python",
+      "C",
+      "C++",
+      "JavaScript",
+      "Git",
+      "uv",
+      "Data structures and algorithms"
+    ]
+  }
+]
