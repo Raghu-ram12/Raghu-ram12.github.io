@@ -1,19 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Raghu Ram Pentela | Computer Science &amp; Machine Learning at Aditya University, Surampalem</title>
     <meta name="description" content="Explore Raghu Ram Pentela’s machine learning and computer vision projects, from a NumPy neural network library to browser-based gesture recognition.">
     <meta name="theme-color" content="#121211">
-    <script>
-      // Apply the saved palette before the stylesheet paints the page.
-      try {
-        if (localStorage.getItem("portfolio-theme") === "light") {
-          document.documentElement.dataset.theme = "light";
-        }
-      } catch { /* Use the default dark palette if storage is unavailable. */ }
-    </script>
     <link rel="canonical" href="https://raghu-ram12.github.io/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://raghu-ram12.github.io/">
@@ -89,11 +81,9 @@
           button.setAttribute("aria-label", button.title);
           color.content = getComputedStyle(root).getPropertyValue("--bg").trim();
         }
-        setTheme(root.dataset.theme || "dark");
+        setTheme(root.dataset.theme);
         button.addEventListener("click", () => {
           setTheme(root.dataset.theme === "dark" ? "light" : "dark");
-          try { localStorage.setItem("portfolio-theme", root.dataset.theme); }
-          catch { /* Theme switching still works for this visit. */ }
         });
         button.hidden = false;
       })();
