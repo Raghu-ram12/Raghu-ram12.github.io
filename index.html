@@ -98,18 +98,30 @@
         button.hidden = false;
       })();
 
-      // Finish the current sweep after load. Never delay navigation or first paint.
+      // Skip the intro on direct section links and yield immediately to input.
       (() => {
-        const line = document.querySelector(".load-line");
-        if (!matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
-        const nav = line.parentElement;
-        nav.classList.add("loading");
-        const finish = () => nav.classList.remove("loading");
-        line.addEventListener("animationcancel", finish);
-        line.addEventListener("animationend", finish);
-        window.addEventListener("load", () => {
-          line.addEventListener("animationiteration", finish, { once: true });
-        }, { once: true });
+        if (location.hash || !matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+        const intro = document.createElement("div");
+        intro.className = "intro";
+        intro.setAttribute("aria-hidden", "true");
+        const name = document.createElement("span");
+        name.textContent = document.querySelector(".brand").textContent.trim();
+        intro.append(document.querySelector(".brand-mark").cloneNode(true), name);
+
+        const events = ["keydown", "pointerdown", "wheel", "scroll", "pagehide"];
+        // Start the animation clock on a render frame, after stylesheet loading.
+        const start = requestAnimationFrame(() => document.body.append(intro));
+        function finish(event) {
+          if (event?.type === "scroll" && scrollY === 0) return;
+          cancelAnimationFrame(start);
+          intro.remove();
+          for (const event of events) window.removeEventListener(event, finish);
+        }
+        for (const event of events) window.addEventListener(event, finish, { passive: true });
+        intro.addEventListener("animationend", event => {
+          if (event.target === intro) finish();
+        });
+        intro.addEventListener("animationcancel", finish);
       })();
 
       // Collapse the menu before first paint, but only after its controls work.

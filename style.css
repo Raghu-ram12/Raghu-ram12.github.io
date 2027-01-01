@@ -90,25 +90,50 @@ nav { position: sticky; top: 0; z-index: 4; background: var(--bg); border-bottom
   pointer-events: none;
   background: var(--accent);
   transform-origin: left;
-  opacity: 0;
+  transform: scaleX(var(--page-progress, 0));
 }
+.intro { display: none }
 @keyframes draw-mark {
   from { stroke-dashoffset: 1 }
   to { stroke-dashoffset: 0 }
 }
-@keyframes load-sweep {
-  0% { transform: scaleX(0); opacity: 0 }
-  12% { opacity: 1 }
-  75% { transform: scaleX(1); opacity: 1 }
-  100% { transform: scaleX(1); opacity: 0 }
+@keyframes intro-reveal {
+  0%, 64% { clip-path: inset(0) }
+  100% { clip-path: inset(0 0 100%); visibility: hidden }
+}
+@keyframes intro-name {
+  from { opacity: 0; transform: translateY(.45em) }
+  to { opacity: 1; transform: translateY(0) }
+}
+@keyframes intro-line {
+  from { transform: scaleX(0) }
+  to { transform: scaleX(1) }
 }
 @media (prefers-reduced-motion: no-preference) {
-  body:not(.motion-paused) .loading .brand-mark path {
-    stroke-dasharray: 1;
-    animation: draw-mark 680ms ease-in-out;
+  body:not(.motion-paused) .intro {
+    position: fixed; inset: 0; z-index: 6; pointer-events: none;
+    display: grid; place-content: center; justify-items: center; gap: 1rem;
+    background: radial-gradient(ellipse at center, var(--bg) 16%, transparent 85%),
+      radial-gradient(var(--line) .85px, transparent 1px) center / 24px 24px var(--bg);
+    animation: intro-reveal 1150ms cubic-bezier(.76, 0, .24, 1) both;
   }
-  body:not(.motion-paused) .loading .load-line {
-    animation: load-sweep 900ms ease-out 5;
+  .intro .brand-mark {
+    width: clamp(4rem, 11vmin, 7rem); height: auto;
+  }
+  .intro path {
+    stroke-dasharray: 1;
+    animation: draw-mark 540ms ease-in-out both;
+  }
+  .intro circle:last-child { animation: intro-name 160ms 440ms both }
+  .intro span {
+    font: italic clamp(1.65rem, 4vmin, 3rem)/1.2 Georgia, serif;
+    letter-spacing: -.04em;
+    animation: intro-name 350ms 180ms ease-out both;
+  }
+  .intro::after {
+    content: ""; position: absolute; inset: auto 0 0; height: 3px;
+    background: var(--accent);
+    animation: intro-line 740ms ease-in-out both;
   }
 }
 .nav-links { list-style: none; gap: clamp(1.25rem, 2.8vw, 2.75rem) }

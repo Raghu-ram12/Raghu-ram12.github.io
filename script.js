@@ -264,22 +264,27 @@ document.addEventListener("click", event => {
 let currentLink;
 function updateNavigation() {
     const threshold = nav.offsetHeight + 8;
+    const range = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const progress = range > 0 ? Math.max(0, Math.min(1, scrollY / range)) : 0;
     let index = 0;
     sections.forEach((section, i) => {
         if (section.getBoundingClientRect().top <= threshold) index = i;
     });
     // Short final sections may share the same bottom scroll position.
-    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+    if (scrollY >= range - 2) {
         const target = links.findIndex(link => link.hash === location.hash);
         index = target >= 0 && sections[target].getBoundingClientRect().top >= threshold - 10
             ? target : links.length - 1;
     }
+    nav.style.setProperty("--page-progress", progress);
     if (currentLink === links[index]) return;
     currentLink?.removeAttribute("aria-current");
     currentLink = links[index];
     currentLink.setAttribute("aria-current", "location");
 }
 ["scroll", "resize", "hashchange", "load"].forEach(type => window.addEventListener(type, updateNavigation));
+// Filtering and expanding projects change the scroll range even when the reader stays still.
+if ("ResizeObserver" in window) new ResizeObserver(updateNavigation).observe(document.body);
 updateNavigation();
 
 // Use viewport coordinates so feedback stays at the click during anchor scrolling.
