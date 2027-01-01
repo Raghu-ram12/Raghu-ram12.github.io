@@ -187,8 +187,8 @@
           </p>
           <dl class="profile-facts">
             <div><dt>B.Tech</dt><dd>2025–2029</dd></div>
-            <div><dt>LeetCode rating</dt><dd><a href="https://leetcode.com/u/RaghuramPentela/" target="_blank" rel="noopener">
-              <span id="leetcode-rating">1544</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg>
+            <div><dt>CamThrow test accuracy</dt><dd><a href="https://camthrow.vercel.app/" target="_blank" rel="noopener">
+              <span>94.14% on 989 HaGRID images</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg>
             </a></dd></div>
             <div><dt>Stack</dt><dd>Python, NumPy &amp; PyTorch</dd></div>
           </dl>
@@ -225,9 +225,9 @@
             </div>
           </div>
         </div>
-        <figure class="regression" hidden>
+        <figure class="signal" aria-hidden="true" hidden>
           <canvas width="640" height="500" aria-hidden="true"></canvas>
-          <figcaption>Polynomial regression · Gradient descent</figcaption>
+          <figcaption>Vision</figcaption>
         </figure>
       </section>
 
@@ -236,7 +236,7 @@
         <h2>Featured Work</h2>
         <div id="project-filters" hidden>
           <div role="group" aria-label="Filter projects by topic">
-            <button type="button" value="all">All projects</button>
+            <button type="button" value="all">All topics</button>
             <button type="button" value="ml">ML &amp; Data</button>
             <button type="button" value="vision">Computer Vision</button>
             <button type="button" value="web">Web &amp; APIs</button>
@@ -249,31 +249,30 @@
         <!-- script.js enhances these basic links with the illustrated cards. -->
         <div id="featured-projects-container" class="projects-grid">
           <ul class="project-index">
-            <li><a href="https://github.com/Raghu-ram12/feed_forward_neural_net">Neural Network from Scratch</a></li>
-            <li><a href="https://github.com/Raghu-ram12/camThrow">CamThrow · Rock Paper Scissors</a>
+            <li><a href="https://github.com/Raghu-ram12/camThrow">CamThrow · Rock Paper Scissors — 94.14% test accuracy on 989 HaGRID images</a>
               <a href="https://camthrow.vercel.app/" aria-label="Live demo for CamThrow">Live demo</a></li>
+            <li><a href="https://github.com/Raghu-ram12/feed_forward_neural_net">Neural Network from Scratch</a></li>
             <li><a href="https://github.com/Raghu-ram12/DIgit-Recognizer">Digit Recognizer</a>
               <a href="https://digit-recognizer-amber.vercel.app/" aria-label="Live demo for Digit Recognizer">Live demo</a></li>
-            <li><a href="https://github.com/Raghu-ram12/weather-data-analytics">Weather Data Analytics</a></li>
-            <li><a href="https://github.com/Raghu-ram12/leetcode_complexity_insight">LeetCode Complexity Insight</a></li>
             <li><a href="https://github.com/Raghu-ram12/Linear_Algebra_Visulizer">Linear Algebra Visualizer</a></li>
           </ul>
         </div>
-
-        <!-- Grid for remaining projects -->
-        <h2 class="sub-heading">More Projects</h2>
-        <div id="more-projects-container" class="projects-grid">
-          <ul class="project-index">
-            <li><a href="https://github.com/Raghu-ram12/principal_component_analysis_scratch">Principal Component Analysis</a></li>
-            <li><a href="https://github.com/Raghu-ram12/machine_learning_projects">ML Algorithms from Scratch</a></li>
-            <li><a href="https://github.com/Raghu-ram12/hand_gesture_classification">Hand Gesture Classifier</a></li>
-            <li><a href="https://github.com/Raghu-ram12/graphVisualizer">Graph Visualizer</a></li>
-            <li><a href="https://github.com/Raghu-ram12/open_cv_projects">Gesture Controlled Volume</a>
-              <a href="demo_videos/volume_control_demo.mp4" aria-label="Video demo for Gesture Controlled Volume">Video demo</a></li>
-            <li><a href="https://github.com/Raghu-ram12/simulations">Projectile Motion Simulator</a>
-              <a href="demo_videos/projectile_demo.mp4" aria-label="Video demo for Projectile Motion Simulator">Video demo</a></li>
-          </ul>
-        </div>
+        <details id="all-projects">
+          <summary><span>Show all projects</span><span>Show fewer projects</span></summary>
+          <div id="more-projects-container" class="projects-grid">
+            <ul class="project-index">
+              <li><a href="https://github.com/Raghu-ram12/weather-data-analytics">Weather Data Analytics</a></li>
+              <li><a href="https://github.com/Raghu-ram12/leetcode_complexity_insight">LeetCode Complexity Insight</a></li>
+              <li><a href="https://github.com/Raghu-ram12/principal_component_analysis_scratch">Principal Component Analysis</a></li>
+              <li><a href="https://github.com/Raghu-ram12/machine_learning_projects">ML Algorithms from Scratch</a></li>
+              <li><a href="https://github.com/Raghu-ram12/graphVisualizer">Graph Visualizer</a></li>
+              <li><a href="https://github.com/Raghu-ram12/open_cv_projects">Gesture Controlled Volume</a>
+                <a href="demo_videos/volume_control_demo.mp4" aria-label="Video demo for Gesture Controlled Volume">Video demo</a></li>
+              <li><a href="https://github.com/Raghu-ram12/simulations">Projectile Motion Simulator</a>
+                <a href="demo_videos/projectile_demo.mp4" aria-label="Video demo for Projectile Motion Simulator">Video demo</a></li>
+            </ul>
+          </div>
+        </details>
         <a class="back-top" href="#home">Back to top <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
       </section>
 
@@ -292,8 +291,6 @@
               <span class="badge">OpenCV</span>
               <span class="badge">ONNX Runtime</span>
               <span class="badge">MediaPipe</span>
-              <span class="badge">EasyOCR</span>
-              <span class="badge">Gemini API</span>
             </div>
           </div>
           <div class="skill-category glass-card">
@@ -314,9 +311,7 @@
             <div class="badges">
               <span class="badge">FastAPI</span>
               <span class="badge">Pydantic</span>
-              <span class="badge">React</span>
               <span class="badge">HTML &amp; CSS</span>
-              <span class="badge">Docker</span>
               <span class="badge">Vercel</span>
             </div>
           </div>
@@ -327,7 +322,6 @@
               <span class="badge">C</span>
               <span class="badge">C++</span>
               <span class="badge">JavaScript</span>
-              <span class="badge">TypeScript</span>
               <span class="badge">Git</span>
               <span class="badge">uv</span>
               <span class="badge">Data structures and algorithms</span>
@@ -362,7 +356,7 @@
               >GitHub</a
             >
             <a href="mailto:raghurampenteala@gmail.com"
-              >Email</a
+              >raghurampenteala@gmail.com</a
             >
           </div>
         </div>
@@ -371,7 +365,7 @@
     </main>
     <footer>
       <p>
-        &copy; 2026 Raghu Ram Pentela | Andhra Pradesh, India | Made with
+        &copy; 2027 Raghu Ram Pentela | Andhra Pradesh, India | Made with
         <span aria-label="love" role="img">♥</span>
       </p>
     </footer>

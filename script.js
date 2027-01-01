@@ -57,13 +57,6 @@ const certifications = [
 const GH = "https://github.com/Raghu-ram12/";
 
 const featuredProjects = [
-    { title: "Neural Network from Scratch", image: "images/network.svg",
-      alt: "Signals move through two hidden layers toward the output.",
-      categories: ["ml", "algorithms"],
-      tags: ["Python", "NumPy", "Deep Learning"],
-      outcome: "Four optimizers to compare",
-      description: "I built dense, convolutional and pooling layers in NumPy. With backpropagation in place, I can compare how each optimizer updates the weights.",
-      github: GH + "feed_forward_neural_net", demo: "" },
     { title: "CamThrow · Rock Paper Scissors", image: "images/camthrow.svg",
       alt: "A camera classifies a hand gesture as rock, paper or scissors.",
       categories: ["ml", "vision", "web"],
@@ -71,6 +64,13 @@ const featuredProjects = [
       outcome: "94.14% test accuracy on 989 HaGRID images",
       description: "I trained a CNN to recognize hand gestures. The game runs inference in the browser, so camera frames stay on the player’s device.",
       github: GH + "camThrow", demo: "https://camthrow.vercel.app/" },
+    { title: "Neural Network from Scratch", image: "images/network.svg",
+      alt: "Signals move through two hidden layers toward the output.",
+      categories: ["ml", "algorithms"],
+      tags: ["Python", "NumPy", "Deep Learning"],
+      outcome: "Four optimizers to compare",
+      description: "I built dense, convolutional and pooling layers in NumPy. With backpropagation in place, I can compare how each optimizer updates the weights.",
+      github: GH + "feed_forward_neural_net", demo: "" },
     { title: "Digit Recognizer", image: "images/digit.svg",
       alt: "A handwritten seven passes through a model that predicts the digit 7.",
       categories: ["ml", "vision", "web"],
@@ -78,6 +78,16 @@ const featuredProjects = [
       outcome: "Handwritten digits recognized through an API",
       description: "I built a web app that sends a handwritten digit to a FastAPI endpoint. The endpoint runs an ONNX model and returns the predicted digit.",
       github: GH + "DIgit-Recognizer", demo: "https://digit-recognizer-amber.vercel.app/" },
+    { title: "Linear Algebra Visualizer", image: "images/vectors.svg",
+      alt: "A square transforms into a skewed parallelogram on a coordinate grid.",
+      categories: ["visual"],
+      tags: ["Python", "Tkinter"],
+      outcome: "Interactive 3D vector transformations",
+      description: "To make linear transformations easier to see, I built a Tkinter tool that lets users manipulate 3D vectors and inspect how they change.",
+      github: GH + "Linear_Algebra_Visulizer", demo: "" }
+];
+
+const moreProjects = [
     { title: "Weather Data Analytics", image: "images/weather.svg",
       alt: "Illustrative weather trends for two cities over time.",
       categories: ["ml", "visual"],
@@ -92,16 +102,6 @@ const featuredProjects = [
       outcome: "Time and space complexity in plain English",
       description: "I built a Chrome extension to explain the cost of a LeetCode submission. It uses Gemini to describe time and space complexity in plain English.",
       github: GH + "leetcode_complexity_insight", demo: "" },
-    { title: "Linear Algebra Visualizer", image: "images/vectors.svg",
-      alt: "A square transforms into a skewed parallelogram on a coordinate grid.",
-      categories: ["visual"],
-      tags: ["Python", "Tkinter"],
-      outcome: "Interactive 3D vector transformations",
-      description: "To make linear transformations easier to see, I built a Tkinter tool that lets users manipulate 3D vectors and inspect how they change.",
-      github: GH + "Linear_Algebra_Visulizer", demo: "" }
-];
-
-const moreProjects = [
     { title: "Principal Component Analysis", image: "images/pca.svg",
       alt: "Points projected onto the axis of greatest variance.",
       categories: ["ml", "algorithms"],
@@ -114,12 +114,6 @@ const moreProjects = [
       tags: ["Python", "NumPy"],
       description: "To understand the math behind predictions and clustering, I implemented linear regression, KNN, a decision tree, K-means and SVM in Python and NumPy.",
       github: GH + "machine_learning_projects", demo: "" },
-    { title: "Hand Gesture Classifier", image: "images/palm.svg",
-      alt: "Open palm and closed fist, the two classes used by the model.",
-      categories: ["ml", "vision"],
-      tags: ["Teachable Machine", "Computer Vision"],
-      description: "For my InAmigos Foundation internship, I trained a model to distinguish an open palm from a closed fist. I tested it with both webcam input and uploaded images.",
-      github: GH + "hand_gesture_classification", demo: "" },
     { title: "Graph Visualizer", image: "images/graph.svg",
       alt: "A traversal branches from the starting vertex to its neighbors.",
       categories: ["algorithms", "visual"],
@@ -198,8 +192,8 @@ function projectCard(project) {
         <img src="${image}" alt="${alt}" loading="lazy" decoding="async">
         <div class="card-content">
             <h3>${title}</h3>
-            <div class="project-tags">${tags.map(tag => `<span class="tag">${tag}</span>`).join("")}</div>
             ${project.outcome ? `<strong class="outcome">${project.outcome}</strong>` : ""}
+            <div class="project-tags">${tags.map(tag => `<span class="tag">${tag}</span>`).join("")}</div>
             <p>${description}</p>
             <div class="project-links">
                 ${link(github, "GitHub code")}
@@ -211,21 +205,31 @@ function projectCard(project) {
 
 const featuredGrid = document.querySelector("#featured-projects-container");
 const moreGrid = document.querySelector("#more-projects-container");
-const moreHeading = document.querySelector("#projects .sub-heading");
+const disclosure = document.querySelector("#all-projects");
 const filters = document.querySelector("#project-filters");
 const count = document.querySelector("#project-count");
+
+const projects = [...featuredProjects, ...moreProjects];
+
+function updateProjectCount() {
+    const shown = featuredGrid.childElementCount;
+    const total = disclosure.hidden ? shown : projects.length;
+    const prefix = !disclosure.hidden && !disclosure.open ? shown + " of " : "";
+    count.textContent = prefix + total + (total === 1 ? " project" : " projects");
+}
+disclosure.addEventListener("toggle", updateProjectCount);
 
 function showProjects(category) {
     const all = category === "all";
     // Combine matches in one grid so a category never leaves a half-empty group.
-    const matches = all ? featuredProjects : [...featuredProjects, ...moreProjects]
+    const matches = all ? featuredProjects : projects
         .filter(project => project.categories?.includes(category));
     featuredGrid.innerHTML = matches.map(projectCard).join("");
     moreGrid.innerHTML = all ? moreProjects.map(projectCard).join("") : "";
-    moreGrid.hidden = moreHeading.hidden = !all;
+    disclosure.hidden = !all;
+    disclosure.open = false;
     document.querySelector("#projects > h2").textContent = all ? "Featured Work" : "Projects";
-    const total = matches.length + (all ? moreProjects.length : 0);
-    count.textContent = total + (total === 1 ? " project" : " projects");
+    updateProjectCount();
     for (const button of filters.querySelectorAll("button")) {
         button.setAttribute("aria-pressed", String(button.value === category));
     }
@@ -277,24 +281,6 @@ function updateNavigation() {
 }
 ["scroll", "resize", "hashchange", "load"].forEach(type => window.addEventListener(type, updateNavigation));
 updateNavigation();
-
-// Bot commits do not rebuild branch-based GitHub Pages sites. Read the
-// latest saved score from the repository on Pages, or locally in preview.
-async function loadLeetCodeRating() {
-    const output = document.querySelector("#leetcode-rating");
-    const source = location.hostname === "raghu-ram12.github.io"
-        ? "https://raw.githubusercontent.com/Raghu-ram12/Raghu-ram12.github.io/main/leetcode.json"
-        : "./leetcode.json";
-    try {
-        const response = await fetch(source, { credentials: "omit", signal: AbortSignal.timeout(6000) });
-        if (!response.ok) return;
-        const { rating } = await response.json();
-        if (Number.isSafeInteger(rating) && rating > 0) output.textContent = String(rating);
-    } catch {
-        // The HTML already contains a fallback for offline or blocked requests.
-    }
-}
-window.addEventListener("load", loadLeetCodeRating, { once: true });
 
 // Use viewport coordinates so feedback stays at the click during anchor scrolling.
 const clickEffects = matchMedia("(prefers-reduced-motion: no-preference) and (forced-colors: none)");

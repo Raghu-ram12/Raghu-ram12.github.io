@@ -45,7 +45,7 @@
   --highlight: #fff6eb;
 }
 /* Reverse luminance while retaining the orange hue of the technical artwork. */
-[data-theme="light"] :is(.scene canvas, .regression canvas, .project-card img) {
+[data-theme="light"] :is(.scene canvas, .project-card img) {
   filter: invert(1) hue-rotate(180deg);
 }
 * { box-sizing: border-box; margin: 0; padding: 0 }
@@ -211,18 +211,26 @@ h1 span { display: block; font-style: italic; color: var(--accent) }
   justify-content: space-between; margin-bottom: 1.5rem;
 }
 #project-filters [role="group"] { display: flex; flex-wrap: wrap; gap: .75rem }
-#project-filters button {
+#all-projects summary, #project-filters button {
   background: var(--bg); color: var(--ink); font: inherit; font-weight: 500;
   padding: .5rem .95rem; min-height: 48px; border-radius: .35rem; border: 1px solid var(--control);
 }
-#project-filters button:hover { color: var(--accent); border-color: var(--accent) }
+#all-projects summary:hover, #project-filters button:hover { color: var(--accent); border-color: var(--accent) }
 #project-filters button[aria-pressed="true"] {
   color: var(--bg); background: var(--accent); border-color: var(--accent);
   text-decoration: underline; text-underline-offset: .25rem;
 }
 #project-count { font: 1rem/1.5 Consolas, monospace; color: var(--muted) }
 .outcome { display: block; margin-top: 1rem; line-height: 1.45 }
-.outcome + p { margin-top: .4rem }
+#all-projects summary {
+  width: fit-content; margin: 1.5rem auto; cursor: pointer; list-style: none;
+  display: flex; align-items: center; gap: .75rem;
+}
+#all-projects summary::-webkit-details-marker { display: none }
+#all-projects summary::after { content: ""; width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-2px) }
+#all-projects[open] summary::after { transform: rotate(225deg) translateY(-2px) }
+#all-projects[open] summary span:first-child, #all-projects:not([open]) summary span:last-child { display: none }
+a[href^="mailto:"] { overflow-wrap: anywhere }
 .back-top { width: fit-content; min-height: 48px; margin: 1.5rem 0 0 auto; color: var(--accent) }
 .back-top:hover { text-decoration: underline; text-underline-offset: .25rem }
 @media (max-width: 52rem) {
@@ -237,7 +245,6 @@ h1 span { display: block; font-style: italic; color: var(--accent) }
 .project-index a { min-height: 48px; text-underline-offset: .25em; text-decoration: underline; text-decoration-color: var(--accent) }
 .project-index a:hover, .project-index a + a { color: var(--accent) }
 #featured-projects-container { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-.sub-heading { margin-top: 2.6rem; font-size: 2rem }
 .project-card { display: flex; flex-direction: column; padding: 0 }
 .project-card img { width: 100%; aspect-ratio: 2; object-fit: contain; background: var(--illustration-bg); border-radius: .4rem .4rem 0 0 }
 .card-content { display: flex; flex-direction: column; flex: 1; padding: 1.4rem }
@@ -394,10 +401,10 @@ footer p { font-size: 1rem }
 #motion:not([hidden]) { display: grid; place-items: center }
 #motion:hover { color: var(--accent); border-color: currentColor }
 
-.regression { align-self: center; text-align: center; color: var(--muted); font: .95rem/1.6 Consolas, monospace }
-.regression canvas { display: block; width: 100%; height: auto; max-width: 34rem; margin: auto }
+.signal { min-width: 0; align-self: center; text-align: center; color: var(--muted); font: .95rem/1.6 Consolas, monospace }
+.signal canvas { display: block; width: 100%; height: auto; max-width: 34rem; margin: auto }
 @media (min-width: 54rem) {
-  #journey:has(.regression:not([hidden])) {
+  #journey:has(.signal:not([hidden])) {
     display: grid;
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     column-gap: 3vw;
